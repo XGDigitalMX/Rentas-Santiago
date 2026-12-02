@@ -112,6 +112,7 @@ h2.sec{font-size:18px;margin:4px 0 10px}
   <p>Cabañas por noche · Casas y departamentos por mes · Locales comerciales — Santiago, Nuevo León. Contacto directo con el dueño, sin intermediarios.</p>
 </div></header>
 <div id="zonaAviso"></div>
+<div id="zonaNegocio"></div>
 
 <nav class="tabs">
   <button class="tab on" data-sec="noche">🌙 Por noche</button>
@@ -177,7 +178,11 @@ let reservasCache={};    // propId -> [reservas ligeras] (para disponibilidad p�
 
 const negocioSuspendido=uid=>NEGOCIOS[uid]&&NEGOCIOS[uid].planStatus==='suspendida';
 const propsVisibles=()=>PROPS.filter(p=>!negocioSuspendido(p.ownerUid));
-const todas=()=>propsVisibles();
+/* Liga directa por negocio: ?negocio=cabanas-el-descanso */
+const slugify=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+const NEG_PARAM=new URLSearchParams(location.search).get('negocio');
+const negocioFiltro=NEG_PARAM?slugify(NEG_PARAM):null;
+const todas=()=>propsVisibles().filter(p=>!negocioFiltro||slugify(p.dueno)===negocioFiltro);
 function imgSrc(p){return (p.fotos&&p.fotos.length)?p.fotos[0].src:'';}
 function galeriaDe(p){return (p.fotos||[]).map(f=>({data:f.src,tags:f.tag?[f.tag]:[]}));}
 function fotosDeAmenidad(p,am){return galeriaDe(p).filter(g=>(g.tags||[]).includes(am));}
@@ -208,7 +213,19 @@ function datosTxt(p){
   if(p.sec==='local')return `📐 ${p.m2||'—'} m² · 🏷️ ${esc(p.giro||'')}`;
   return `👥 ${p.personas||'—'} personas · 🛏️ ${p.recamaras||'—'} rec. · 🚿 ${p.banos||'—'} baños`;
 }
+function pintarNegocio(){
+  if(!negocioFiltro){$('#zonaNegocio').innerHTML='';return;}
+  const del=propsVisibles().filter(p=>slugify(p.dueno)===negocioFiltro);
+  $('#zonaNegocio').innerHTML=del.length
+    ?`<div style="background:#fdf6e9;border-bottom:1.5px solid #ecd9ac;padding:12px 16px;text-align:center">
+       <b style="font-size:17px">🏢 ${esc(del[0].dueno)}</b>
+       <div class="mut">Estás viendo solo las propiedades de este negocio (${del.length}) en <b>Rentas Santiago</b> · <a href="./">Ver todo el catálogo</a></div></div>`
+    :`<div style="background:#fdf6e9;border-bottom:1.5px solid #ecd9ac;padding:12px 16px;text-align:center">
+       <b>Este negocio aún no tiene propiedades publicadas aquí.</b>
+       <div class="mut"><a href="./">Ver todo el catálogo de Rentas Santiago</a></div></div>`;
+}
 function render(){
+  pintarNegocio();
   const conteo={}; todas().forEach(x=>{if(x.dueno)conteo[x.dueno]=(conteo[x.dueno]||0)+1;});
   const q=($('#q').value||'').toLowerCase(), fz=$('#fz').value, fp=+($('#fp').value||0), fpers=+($('#fpers').value||0);
   const list=todas().filter(p=>p.sec===sec)
