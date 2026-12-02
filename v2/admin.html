@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin — Rentas Santiago · XG Digital</title>
+<style>
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#f6f4ee;color:#1c2420;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 60px}
+h1{font-size:22px} h2{font-size:17px;margin-top:26px}
+.card{background:#fff;border:1px solid #e3ded2;border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.mut{color:#68746c;font-size:13px}
+.btn{background:#166534;color:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer;font-size:14px}
+.btn.sec{background:#fff;color:#166534;border:1.5px solid #166534}
+.btn.rojo{background:#b91c1c}
+.in{padding:9px;border:1px solid #e3ded2;border-radius:9px;font-size:14px;background:#fff}
+.estado{font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:99px}
+.estado.activa{background:#dcf2dc;color:#166534}
+.estado.suspendida{background:#fde8e8;color:#b91c1c}
+label{font-size:13px;font-weight:700;display:block;margin:10px 0 4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>🛠️ Admin — Rentas Santiago</h1>
+<p class="mut">Panel de XG Digital: dueños registrados, suspensión por falta de pago y fechas de pago. Solo entra la cuenta administradora.</p>
+<div id="app"><p class="mut">Cargando…</p></div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(), db=firebase.firestore();
+const ADMIN='ggarmar72@gmail.com';
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+Number(n||0).toLocaleString('es-MX');
+let NEG=[], DUE={}, PROPS=[];
+
+function pintar(){
+  const porDueno={}; PROPS.forEach(p=>{(porDueno[p.ownerUid]=porDueno[p.ownerUid]||[]).push(p);});
+  $('#app').innerHTML=`
+   <p class="mut">Sesión: ${esc(auth.currentUser.email)} · <a href="#" onclick="auth.signOut();return false;">Cerrar sesión</a></p>
+   <h2>Dueños (${NEG.length})</h2>
+   ${NEG.map(n=>{
+     const props=porDueno[n.uid]||[];
+     return `<div class="card"><b>${esc(n.nombre)}</b> <span class="estado ${n.planStatus||'activa'}">${n.planStatus||'activa'}</span>
+     <div class="mut">${esc((DUE[n.uid]||{}).email||'')} · ${props.length} propiedad(es)${n.paidUntil?` · Pagado hasta: ${esc(n.paidUntil)}`:''}</div>
+     <div class="mut">${props.map(p=>esc(p.nombre)+' ('+money(p.precio)+')').join(' · ')||'Sin propiedades todavía'}</div>
+     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:end">
+       <div><label style="margin-top:0">Pagado hasta</label><input class="in" type="date" id="pu-${n.uid}" value="${esc(n.paidUntil||'')}"></div>
+       <button class="btn sec" onclick="guardarFecha('${n.uid}')">Guardar fecha</button>
+       ${n.planStatus==='suspendida'
+         ?`<button class="btn" onclick="cambiarEstado('${n.uid}','activa')">✅ Reactivar</button>`
+         :`<button class="btn rojo" onclick="cambiarEstado('${n.uid}','suspendida')">⛔ Suspender</button>`}
+     </div></div>`;}).join('')||'<p class="mut">Todavía no hay dueños registrados.</p>'}`;
+}
+window.guardarFecha=async uid=>{
+  const v=document.getElementById('pu-'+uid).value||null;
+  await db.collection('rentas_negocios').doc(uid).update({paidUntil:v});
+};
+window.cambiarEstado=async(uid,estado)=>{
+  if(estado==='suspendida'&&!confirm('¿Suspender a este dueño? Sus propiedades se ocultan del catálogo y no podrá editar hasta reactivarlo.'))return;
+  await db.collection('rentas_negocios').doc(uid).update({planStatus:estado});
+};
+function cargar(){
+  db.collection('rentas_negocios').onSnapshot(s=>{NEG=s.docs.map(d=>Object.assign({uid:d.id},d.data()));pintar();});
+  db.collection('rentas_duenos').onSnapshot(s=>{DUE={};s.docs.forEach(d=>DUE[d.id]=d.data());pintar();});
+  db.collection('rentas_props').onSnapshot(s=>{PROPS=s.docs.map(d=>Object.assign({id:d.id},d.data()));pintar();});
+}
+auth.onAuthStateChanged(u=>{
+  if(!u){
+    $('#app').innerHTML=`<div class="card"><label>Correo del administrador</label><input class="in" id="e" type="email" style="width:100%">
+     <label>Contraseña</label><input class="in" id="p" type="password" style="width:100%">
+     <button class="btn" style="margin-top:14px" onclick="entrar()">Entrar</button></div>`;
+    return;
+  }
+  if(u.email!==ADMIN){
+    $('#app').innerHTML='<div class="card">Esta cuenta no es la administradora. <a href="#" onclick="auth.signOut();return false;">Cerrar sesión</a></div>';
+    return;
+  }
+  cargar();
+});
+window.entrar=async()=>{
+  try{await auth.signInWithEmailAndPassword($('#e').value.trim(),$('#p').value);}
+  catch(e){alert('No se pudo entrar. Revisa correo y contraseña.');}
+};
+const $=s=>document.querySelector(s);
+</script>
+</body>
+</html>

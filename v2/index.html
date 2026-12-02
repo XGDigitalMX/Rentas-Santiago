@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rentas Santiago — Cabañas, casas y locales en Santiago, N.L.</title>
+<meta name="description" content="Rentas en Santiago, Nuevo León: cabañas por noche, casas y departamentos por mes, y locales comerciales en Los Cavazos. Contacto directo con el dueño por WhatsApp.">
+<style>
+:root{--verde:#166534;--verde2:#14532d;--ambar:#d97706;--fondo:#f6f4ee;--card:#fff;--txt:#1c2420;--mut:#68746c;--borde:#e3ded2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--fondo);color:var(--txt)}
+header{background:linear-gradient(135deg,var(--verde2),var(--verde));color:#fff;padding:22px 16px 16px}
+header .wrap{max-width:1020px;margin:0 auto}
+h1{font-size:26px;letter-spacing:.02em}
+h1 span{color:#fbbf24}
+header p{opacity:.92;font-size:14px;margin-top:4px}
+.tabs{display:flex;gap:8px;max-width:1020px;margin:14px auto 0;padding:0 16px;flex-wrap:wrap}
+.tab{flex:1;min-width:100px;padding:12px 8px;border:1px solid var(--borde);background:var(--card);border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;color:var(--txt)}
+.tab.on{background:var(--verde);color:#fff;border-color:var(--verde)}
+.filtros{max-width:1020px;margin:12px auto 0;padding:0 16px;display:flex;gap:8px;flex-wrap:wrap}
+.filtros select,.filtros input{padding:10px;border:1px solid var(--borde);border-radius:10px;background:#fff;font-size:14px}
+.filtros input{flex:1;min-width:140px}
+main{max-width:1020px;margin:0 auto;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--borde);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .08s}
+.card:hover{transform:translateY(-2px)}
+.card img{width:100%;height:180px;object-fit:cover;display:block}
+.card .b{padding:12px 14px}
+.card h3{font-size:17px;margin-bottom:2px}
+.zona{color:var(--mut);font-size:13px}
+.precio{color:var(--verde);font-weight:800;font-size:18px;margin:6px 0}
+.precio small{color:var(--mut);font-weight:600;font-size:12px}
+.datos{font-size:13px;color:var(--mut)}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.chip{background:#eef5ee;color:var(--verde2);font-size:11.5px;padding:3px 8px;border-radius:99px;font-weight:600}
+.chip.foto{cursor:pointer;border:1.5px solid var(--ambar);background:#fef9ec}
+.lb{position:fixed;inset:0;background:rgba(5,8,6,.92);display:none;z-index:40;flex-direction:column;align-items:center;justify-content:center;padding:14px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:74vh;border-radius:12px;object-fit:contain}
+.lb .cap{color:#fff;font-weight:700;margin-top:12px;font-size:16px;text-align:center}
+.lb .nav{display:flex;gap:10px;margin-top:12px}
+.lb .nav button,.lb .cerrar{background:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:800;cursor:pointer;font-size:15px}
+.lb .cerrar{position:absolute;top:14px;right:14px}
+.empty{background:#fff;border:1px dashed var(--borde);border-radius:14px;padding:28px;text-align:center;color:var(--mut)}
+footer{max-width:1020px;margin:0 auto;padding:6px 16px 90px;color:var(--mut);font-size:12.5px;line-height:1.55}
+.barra{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--borde);padding:10px 16px;display:flex;gap:8px;justify-content:center;z-index:5}
+.btn{background:var(--verde);color:#fff;border:none;padding:11px 18px;border-radius:11px;font-size:14.5px;font-weight:700;cursor:pointer}
+.btn.sec{background:#fff;color:var(--verde);border:1.5px solid var(--verde)}
+.btn.ambar{background:var(--ambar)}
+.modal{position:fixed;inset:0;background:rgba(10,15,12,.6);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.modal.on{display:flex}
+.sheet{background:#fff;width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0}
+.sheet img.big{width:100%;height:250px;object-fit:cover;display:block}
+.sheet .b{padding:16px 18px 22px}
+.sheet h2{font-size:21px}
+table.det{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+table.det td{padding:6px 4px;border-bottom:1px solid #eee}
+table.det td:first-child{color:var(--mut);width:44%}
+.wa{display:block;text-align:center;background:#22c55e;color:#fff;text-decoration:none;font-weight:800;padding:13px;border-radius:11px;margin-top:14px;font-size:16px}
+.x{float:right;background:#f1efe8;border:none;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer;margin:10px}
+label.f{display:block;font-size:13px;font-weight:700;margin:12px 0 4px;color:var(--verde2)}
+.in{width:100%;padding:10px;border:1px solid var(--borde);border-radius:10px;font-size:14.5px;background:#fff}
+textarea.in{min-height:64px}
+.nota{background:#fef9ec;border:1px solid #f3dfae;border-radius:10px;padding:10px 12px;font-size:13px;margin-top:12px}
+.mut{color:var(--mut);font-size:13px}
+h2.sec{font-size:18px;margin:4px 0 10px}
+.mia{display:flex;gap:10px;background:#fff;border:1px solid var(--borde);border-radius:12px;padding:10px;margin-bottom:8px;align-items:center}
+.mia img{width:64px;height:48px;object-fit:cover;border-radius:8px}
+.mia .del{margin-left:auto;background:#fdecec;color:#b91c1c;border:none;padding:8px 10px;border-radius:8px;cursor:pointer;font-weight:700}
+.cal{width:100%;border-collapse:collapse;margin-top:8px}
+.cal th{font-size:11.5px;color:var(--mut);padding:4px 0}
+.cal td{text-align:center;padding:7px 0;font-size:13.5px;border-radius:8px;position:relative}
+.cal td.ocup{background:#fde8e8;color:#b91c1c;font-weight:800;cursor:pointer}
+.cal td.hoy{outline:2px solid var(--ambar);font-weight:800}
+.cal td.sel{background:var(--verde);color:#fff}
+.cal td .n{position:absolute;top:1px;right:4px;font-size:9.5px;background:#b91c1c;color:#fff;border-radius:99px;padding:0 4px}
+.res{display:flex;gap:10px;background:#fff;border:1px solid var(--borde);border-radius:12px;padding:11px 12px;margin-bottom:8px}
+.res .fch{background:#eef5ee;border-radius:10px;padding:6px 9px;text-align:center;min-width:58px}
+.res .fch b{display:block;font-size:16px;color:var(--verde2)}
+.res .fch span{font-size:11px;color:var(--mut)}
+.estado{font-size:11px;font-weight:800;padding:2.5px 8px;border-radius:99px}
+.estado.confirmada{background:#dcf2dc;color:#166534}
+.estado.pendiente{background:#fef3c7;color:#92400e}
+.estado.cancelada{background:#fde8e8;color:#b91c1c}
+.barra-stat{margin:7px 0}
+.barra-stat .lbl{display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px}
+.barra-stat .tr{background:#eee9dc;border-radius:99px;height:10px}
+.barra-stat .fl{background:var(--verde);border-radius:99px;height:10px}
+.mini{font-size:12.5px;color:var(--mut)}
+.cal td.libre{background:#e7f6e7;cursor:pointer;font-weight:600}
+.cal td.ocupd{background:#fde8e8;color:#b91c1c;font-weight:700}
+.cal td.cerr{background:#e5e0d5;color:#8a8378;text-decoration:line-through}
+.cal td.esp{box-shadow:inset 0 0 0 2px var(--ambar)}
+.cal td.pas{opacity:.38}
+.leyenda{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:6px}
+.leyenda i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+
+.aviso-susp{background:#fde8e8;border:1.5px solid #e5a3a3;color:#7f1d1d;border-radius:12px;padding:12px 14px;font-size:14px;margin:12px 16px 0}
+.foto-prev{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.foto-prev .fp{width:86px;text-align:center}
+.foto-prev img{width:86px;height:64px;object-fit:cover;border-radius:8px;display:block}
+.foto-prev select{width:86px;font-size:11px;margin-top:3px}
+.foto-prev button{width:86px;font-size:11px;margin-top:3px;background:#fdecec;color:#b91c1c;border:none;border-radius:6px;padding:4px;cursor:pointer;font-weight:700}
+.checks{display:flex;gap:6px;flex-wrap:wrap}
+.checks label{background:#eef5ee;border-radius:99px;padding:6px 10px;font-size:12.5px;font-weight:600;cursor:pointer}
+.checks input{margin-right:4px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>🏡 Rentas <span>Santiago</span></h1>
+  <p>Cabañas por noche · Casas y departamentos por mes · Locales comerciales — Santiago, Nuevo León. Contacto directo con el dueño, sin intermediarios.</p>
+</div></header>
+<div id="zonaAviso"></div>
+
+<nav class="tabs">
+  <button class="tab on" data-sec="noche">🌙 Por noche</button>
+  <button class="tab" data-sec="mes">📅 Por mes</button>
+  <button class="tab" data-sec="local">🏪 Locales</button>
+</nav>
+
+<div class="filtros">
+  <input id="q" type="search" placeholder="Buscar por nombre o descripción…">
+  <select id="fz"><option value="">Todas las zonas</option></select>
+  <select id="fp"><option value="">Cualquier precio</option><option value="1500">Hasta $1,500</option><option value="3000">Hasta $3,000</option><option value="8000">Hasta $8,000</option><option value="15000">Hasta $15,000</option></select>
+  <select id="fpers"><option value="">Personas</option><option value="2">2+</option><option value="4">4+</option><option value="6">6+</option><option value="8">8+</option></select>
+</div>
+
+<main><div class="grid" id="grid"></div><div id="vacio"></div></main>
+
+<footer>
+  <b>Rentas Santiago</b> es una plataforma de contacto de <b>XG Digital</b>: el trato, el pago y las condiciones se acuerdan directamente entre el dueño y el interesado. Los precios y la disponibilidad pueden cambiar sin previo aviso; confirma siempre por WhatsApp antes de apartar. Los datos de contacto solo se usan para atender tu solicitud y no se comparten con terceros.
+</footer>
+
+<div class="barra">
+  <button class="btn sec" id="btnCuenta">Soy dueño: entrar / registrarme</button>
+  <button class="btn" id="btnReservas" style="display:none">📅 Reservas</button>
+</div>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+
+<div class="lb" id="lb">
+  <button class="cerrar" onclick="cerrarLb()">✕</button>
+  <img id="lbImg" src="" alt="">
+  <div class="cap" id="lbCap"></div>
+  <div class="nav"><button onclick="moverLb(-1)">← Anterior</button><button onclick="moverLb(1)">Siguiente →</button></div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="../fotos.js"></script>
+<script>
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(), db=firebase.firestore();
+const $=s=>document.querySelector(s);
+const money=n=>'$'+Number(n||0).toLocaleString('es-MX');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ZONAS=['Centro','Los Cavazos','El Cercado','Cola de Caballo','Ciénega de González','Presa La Boca'];
+const AMENIDADES=['Alberca','Asador','Chimenea','WiFi','Estacionamiento','Aire acondicionado','Cocina equipada','Acepta mascotas','Vista a la sierra','Jacuzzi','Terraza','Lavandería'];
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const hoyStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+const fechaBonita=f=>{const d=new Date(f+'T12:00');return DIAS[d.getDay()]+' '+d.getDate()+' de '+MESES[d.getMonth()]+' de '+d.getFullYear();};
+
+/* ===== Estado global ===== */
+let PROPS=[];            // propiedades (de Firestore)
+let NEGOCIOS={};         // uid -> {nombre, planStatus, paidUntil}
+let sec='noche';
+let user=null;           // usuario de Firebase Auth
+let miNegocio=null;      // doc rentas_negocios/{uid}
+let misReservas=[];      // reservas propias (doc ligero) 
+let misDetalles={};      // id -> detalle privado
+let ajustesCache={};     // propId -> {fecha:{precio,cerrada}}
+let reservasCache={};    // propId -> [reservas ligeras] (para disponibilidad pública)
+
+const negocioSuspendido=uid=>NEGOCIOS[uid]&&NEGOCIOS[uid].planStatus==='suspendida';
+const propsVisibles=()=>PROPS.filter(p=>!negocioSuspendido(p.ownerUid));
+const todas=()=>propsVisibles();
+function imgSrc(p){return (p.fotos&&p.fotos.length)?p.fotos[0].src:'';}
+function galeriaDe(p){return (p.fotos||[]).map(f=>({data:f.src,tags:f.tag?[f.tag]:[]}));}
+function fotosDeAmenidad(p,am){return galeriaDe(p).filter(g=>(g.tags||[]).includes(am));}
+
+/* ===== Disponibilidad ===== */
+async function cargarDisponibilidad(pid){
+  if(!ajustesCache[pid]){
+    try{const d=await db.collection('rentas_ajustes').doc(pid).get();ajustesCache[pid]=d.exists?(d.data().dias||{}):{};}
+    catch(e){ajustesCache[pid]={};}
+  }
+  if(!reservasCache[pid]){
+    try{const s=await db.collection('rentas_reservas').where('propId','==',pid).get();reservasCache[pid]=s.docs.map(x=>x.data());}
+    catch(e){reservasCache[pid]=[];}
+  }
+}
+function estadoDia(p,f){
+  const aj=(ajustesCache[p.id]||{})[f];
+  const ocup=(reservasCache[p.id]||[]).some(r=>r.estado!=='cancelada'&&r.entrada<=f&&f<r.salida);
+  if(ocup)return{estado:'ocupada',precio:p.precio,especial:false};
+  if(aj&&aj.cerrada)return{estado:'cerrada',precio:p.precio,especial:false};
+  if(aj&&aj.precio)return{estado:'libre',precio:aj.precio,especial:true};
+  return{estado:'libre',precio:p.precio,especial:false};
+}
+
+/* ===== Catálogo público ===== */
+function precioTxt(p){return p.sec==='noche'?money(p.precio)+' <small>/ noche</small>':money(p.precio)+' <small>/ mes</small>';}
+function datosTxt(p){
+  if(p.sec==='local')return `📐 ${p.m2||'—'} m² · 🏷️ ${esc(p.giro||'')}`;
+  return `👥 ${p.personas||'—'} personas · 🛏️ ${p.recamaras||'—'} rec. · 🚿 ${p.banos||'—'} baños`;
+}
+function render(){
+  const conteo={}; todas().forEach(x=>{if(x.dueno)conteo[x.dueno]=(conteo[x.dueno]||0)+1;});
+  const q=($('#q').value||'').toLowerCase(), fz=$('#fz').value, fp=+($('#fp').value||0), fpers=+($('#fpers').value||0);
+  const list=todas().filter(p=>p.sec===sec)
+    .filter(p=>!fz||p.zona===fz)
+    .filter(p=>!fp||p.precio<=fp)
+    .filter(p=>!fpers||(p.personas||0)>=fpers)
+    .filter(p=>!q||(p.nombre+' '+(p.desc||'')+' '+p.zona+' '+(p.dueno||'')).toLowerCase().includes(q));
+  $('#grid').innerHTML=list.map(p=>`
+   <article class="card" data-id="${p.id}">
+     ${imgSrc(p)?`<img src="${imgSrc(p)}" alt="${esc(p.nombre)}">`:''}
+     <div class="b"><h3>${esc(p.nombre)}</h3><div class="zona">📍 ${esc(p.zona)}, Santiago, N.L.</div>
+     ${p.dueno?`<div class="datos">🏢 ${esc(p.dueno)}${p.num?` · 🔢 Cabaña ${p.num} de ${conteo[p.dueno]}`:''}</div>`:''}
+     <div class="precio">${precioTxt(p)}</div><div class="datos">${datosTxt(p)}</div>
+     <div class="chips">${(p.amenidades||[]).slice(0,4).map(a=>`<span class="chip">${esc(a)}</span>`).join('')}</div></div>
+   </article>`).join('');
+  $('#vacio').innerHTML=list.length?'':`<div class="empty">Todavía no hay propiedades publicadas en esta sección. Los dueños ya pueden registrarse y publicar las suyas.</div>`;
+  document.querySelectorAll('.card').forEach(c=>c.onclick=()=>detalle(c.dataset.id));
+}
+
+/* Calendario del cliente */
+let detalleId=null, cliVista={y:null,m:null,sel:null};
+function calendarioClienteHtml(p){
+  const ahora=new Date();
+  if(cliVista.y===null){cliVista.y=ahora.getFullYear();cliVista.m=ahora.getMonth();}
+  const y=cliVista.y,m=cliVista.m;
+  const primero=new Date(y,m,1), diasMes=new Date(y,m+1,0).getDate(), arranca=primero.getDay();
+  const hoy=hoyStr();
+  let celdas='';
+  for(let i=0;i<arranca;i++)celdas+='<td></td>';
+  for(let d=1;d<=diasMes;d++){
+    const f=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+    const ed=estadoDia(p,f);
+    const cls=f<hoy?'pas':(ed.estado==='libre'?'libre':ed.estado==='ocupada'?'ocupd':'cerr');
+    celdas+=`<td class="${cls} ${ed.especial?'esp':''} ${cliVista.sel===f?'sel':''}" ${f>=hoy?`onclick="cliDia('${f}')"`:''}>${d}</td>`;
+    if((arranca+d)%7===0)celdas+='</tr><tr>';
+  }
+  let linea='';
+  if(cliVista.sel){
+    const ed=estadoDia(p,cliVista.sel);
+    linea=ed.estado==='libre'
+      ?`<div class="nota">📅 <b>${fechaBonita(cliVista.sel)}</b>: disponible — <b>${money(ed.precio)}</b> la noche${ed.especial?' (precio especial de esa fecha)':''}. Confírmalo por WhatsApp con el dueño.</div>`
+      :ed.estado==='ocupada'
+      ?`<div class="nota">📅 <b>${fechaBonita(cliVista.sel)}</b>: ya está reservada. Prueba con otra fecha.</div>`
+      :`<div class="nota">📅 <b>${fechaBonita(cliVista.sel)}</b>: el dueño no abrió esta fecha.</div>`;
+  }
+  return `<h3 style="margin-top:16px;font-size:16px">📅 Disponibilidad y precio por fecha</h3>
+   <div style="display:flex;align-items:center;gap:8px;margin-top:6px">
+    <button class="btn sec" style="padding:6px 11px" onclick="cliMes(-1)">←</button>
+    <b style="flex:1;text-align:center;text-transform:capitalize">${MESES[m]} ${y}</b>
+    <button class="btn sec" style="padding:6px 11px" onclick="cliMes(1)">→</button></div>
+   <table class="cal"><tr><th>D</th><th>L</th><th>M</th><th>M</th><th>J</th><th>V</th><th>S</th></tr><tr>${celdas}</tr></table>
+   <div class="leyenda"><span><i style="background:#bfe6bf"></i>Disponible</span><span><i style="background:#f6c9c9"></i>Reservada</span><span><i style="background:#d8d2c4"></i>No abierta</span><span><i style="background:#fff;box-shadow:inset 0 0 0 2px #d97706"></i>Precio especial</span></div>
+   ${linea}`;
+}
+window.cliMes=async d=>{cliVista.m+=d;if(cliVista.m<0){cliVista.m=11;cliVista.y--;}if(cliVista.m>11){cliVista.m=0;cliVista.y++;}await detalle(detalleId);};
+window.cliDia=async f=>{cliVista.sel=(cliVista.sel===f?null:f);await detalle(detalleId);};
+
+async function detalle(id){
+  const p=todas().find(x=>x.id===id); if(!p)return;
+  if(detalleId!==id){cliVista={y:null,m:null,sel:null};}
+  detalleId=id;
+  if(p.sec==='noche')await cargarDisponibilidad(id);
+  let filas='';
+  if(p.sec==='noche'){
+    filas=`<tr><td>Check-in</td><td><b>${esc(p.checkin||'15:00')} hrs</b></td></tr><tr><td>Check-out</td><td><b>${esc(p.checkout||'12:00')} hrs</b></td></tr>
+    <tr><td>Capacidad</td><td>${p.personas||'—'} personas · ${p.recamaras||'—'} recámaras · ${p.banos||'—'} baños</td></tr>
+    <tr><td>Anticipo</td><td>${esc(p.anticipo||'A convenir')}</td></tr><tr><td>Mínimo de noches</td><td>${p.minNoches||1}</td></tr><tr><td>Fiestas y ruido</td><td>${esc(p.fiestas||'Preguntar al dueño')}</td></tr>`;
+  }else if(p.sec==='mes'){
+    filas=`<tr><td>Renta mensual</td><td><b>${money(p.precio)}</b></td></tr><tr><td>Espacio</td><td>${p.recamaras||'—'} recámaras · ${p.banos||'—'} baños · ${p.personas||'—'} personas</td></tr>
+    <tr><td>Depósito</td><td>${esc(p.deposito||'A convenir')}</td></tr><tr><td>Plazo</td><td>${esc(p.plazo||'A convenir')}</td></tr>`;
+  }else{
+    filas=`<tr><td>Renta mensual</td><td><b>${money(p.precio)}</b></td></tr><tr><td>Superficie</td><td>${p.m2||'—'} m²</td></tr>
+    <tr><td>Giro permitido</td><td>${esc(p.giro||'')}</td></tr><tr><td>Depósito</td><td>${esc(p.deposito||'A convenir')}</td></tr><tr><td>Plazo</td><td>${esc(p.plazo||'A convenir')}</td></tr>`;
+  }
+  const selLibre=p.sec==='noche'&&cliVista.sel&&estadoDia(p,cliVista.sel).estado==='libre';
+  const msg=encodeURIComponent(selLibre
+    ?`Hola, vi tu propiedad "${p.nombre}" en Rentas Santiago (${p.zona}) y me interesa para el ${fechaBonita(cliVista.sel)}. ¿Sigue disponible?`
+    :`Hola, vi tu propiedad "${p.nombre}" en Rentas Santiago (${p.zona}) y me interesa. ¿Sigue disponible?`);
+  const chipsHtml=(p.amenidades||[]).map(a=>{
+    const conFoto=fotosDeAmenidad(p,a).length>0;
+    return conFoto?`<span class="chip foto" onclick="abrirGaleria('${p.id}','${esc(a)}')">📷 ${esc(a)}</span>`:`<span class="chip">${esc(a)}</span>`;
+  }).join('');
+  const calHtml=p.sec==='noche'?calendarioClienteHtml(p):'';
+  const delNegocio=p.dueno?todas().filter(x=>x.dueno===p.dueno).sort((a,b)=>(a.num||99)-(b.num||99)):[];
+  $('#sheet').innerHTML=`<button class="x" onclick="cerrar()">✕</button>
+   ${imgSrc(p)?`<img class="big" src="${imgSrc(p)}" alt="" style="cursor:pointer" onclick="abrirGaleria('${p.id}')" title="Toca para ver todas las fotos">`:''}
+   <div class="b"><h2>${esc(p.nombre)}</h2><div class="zona">📍 ${esc(p.zona)}, Santiago, Nuevo León</div>
+   ${p.num?`<div class="datos" style="font-size:14.5px;margin-top:2px">🔢 Cabaña ${p.num} de ${delNegocio.length} · 🏢 ${esc(p.dueno)}</div>`:p.dueno?`<div class="datos" style="font-size:14.5px;margin-top:2px">🏢 ${esc(p.dueno)}</div>`:''}
+   <div class="precio" style="font-size:22px">${precioTxt(p)}</div>
+   <p style="line-height:1.55">${esc(p.desc||'')}</p>
+   <table class="det">${filas}</table>
+   <div class="mut" style="margin-top:6px">Toca una amenidad con 📷 para ver sus fotos; toca la foto principal para ver la galería completa.</div>
+   <div class="chips">${chipsHtml}</div>
+   ${calHtml}
+   ${delNegocio.length>1?`<h3 style="margin-top:16px;font-size:15px">🏢 Las ${delNegocio.length} propiedades de ${esc(p.dueno)}, cada una con su tamaño</h3>
+   <div>${delNegocio.map(x=>x.id===p.id
+     ?`<div class="mia" style="border:2px solid var(--ambar)"><img src="${imgSrc(x)}"><div><b>${x.num?'Cabaña '+x.num+' · ':''}${esc(x.nombre)}</b><div class="mut">👥 ${x.personas||'—'} personas${x.sec==='noche'?' · '+money(x.precio)+' / noche':x.sec==='mes'?' · '+money(x.precio)+' / mes':' · '+(x.m2||'—')+' m² · '+money(x.precio)+' / mes'} · ✓ estás viendo esta</div></div></div>`
+     :`<div class="mia" style="cursor:pointer" onclick="detalle('${x.id}')"><img src="${imgSrc(x)}"><div><b>${x.num?'Cabaña '+x.num+' · ':''}${esc(x.nombre)}</b><div class="mut">👥 ${x.personas||'—'} personas${x.sec==='noche'?' · '+money(x.precio)+' / noche':x.sec==='mes'?' · '+money(x.precio)+' / mes':' · '+(x.m2||'—')+' m² · '+money(x.precio)+' / mes'} · Toca para verla</div></div></div>`).join('')}</div>`:''}
+   <a class="wa" target="_blank" rel="noopener" href="https://wa.me/${p.tel||''}?text=${msg}">💬 Preguntar por WhatsApp</a>
+   <div class="nota">El trato es directo con el dueño. Rentas Santiago solo pone el contacto; confirma precio y disponibilidad antes de apartar.</div></div>`;
+  $('#modal').classList.add('on');
+}
+function cerrar(){$('#modal').classList.remove('on');}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')cerrar();});
+
+/* Galería (lightbox) */
+let lbFotos=[],lbIdx=0,lbTitulo='';
+window.abrirGaleria=(id,amenidad)=>{
+  const p=todas().find(x=>x.id===id); if(!p)return;
+  const gal=amenidad?fotosDeAmenidad(p,amenidad):galeriaDe(p);
+  if(!gal.length)return;
+  lbFotos=gal; lbIdx=0;
+  lbTitulo=amenidad?`${p.nombre} — ${amenidad}`:p.nombre;
+  pintarLb(); $('#lb').classList.add('on');
+};
+function pintarLb(){
+  const g=lbFotos[lbIdx];
+  $('#lbImg').src=g.data||'';
+  $('#lbCap').textContent=lbTitulo+(lbFotos.length>1?` · ${lbIdx+1} de ${lbFotos.length}`:'');
+}
+window.moverLb=d=>{lbIdx=(lbIdx+d+lbFotos.length)%lbFotos.length;pintarLb();};
+window.cerrarLb=()=>{$('#lb').classList.remove('on');};
+$('#lb').addEventListener('click',e=>{if(e.target.id==='lb')cerrarLb();});
+
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{sec=b.dataset.sec;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));$('#fpers').style.display=sec==='local'?'none':'';render();});
+['q','fz','fp','fpers'].forEach(id=>{$('#'+id).addEventListener('input',render);$('#'+id).addEventListener('change',render);});
+ZONAS.forEach(z=>{const o=document.createElement('option');o.value=z;o.textContent=z;$('#fz').appendChild(o);});
+</script>
+<script>
+/* ===== Cuenta del dueño ===== */
+function hojaHtml(inner){$('#sheet').innerHTML=`<button class="x" onclick="cerrar()">✕</button><div class="b">${inner}</div>`;$('#modal').classList.add('on');}
+const suspendido=()=>miNegocio&&miNegocio.planStatus==='suspendida';
+function pintarBarra(){
+  $('#btnCuenta').textContent=user?`Mi cuenta: ${miNegocio?miNegocio.nombre:user.email}`:'Soy dueño: entrar / registrarme';
+  $('#btnReservas').style.display=user?'':'none';
+  $('#zonaAviso').innerHTML=suspendido()?`<div class="aviso-susp">⛔ <b>Tu negocio está suspendido</b> por falta de pago de la mensualidad. Tus propiedades no se ven en el catálogo y no puedes editar. Ponte en contacto con XG Digital para reactivarlo.</div>`:'';
+}
+$('#btnCuenta').onclick=()=>{ user?hojaCuenta():hojaAcceso(); };
+function hojaAcceso(){
+  hojaHtml(`<h2 class="sec">Cuenta del dueño</h2>
+   <p class="mut">Con tu cuenta publicas tus propiedades, llevas tus reservas y tus precios por fecha. Cada dueño ve solo lo suyo.</p>
+   <label class="f">Correo</label><input class="in" id="a-email" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com">
+   <label class="f">Contraseña</label><input class="in" id="a-pass" type="password" autocomplete="current-password" placeholder="Mínimo 6 caracteres">
+   <label class="f">Nombre de tu negocio (solo al registrarte)</label><input class="in" id="a-negocio" placeholder="Ej. Cabañas Rivera">
+   <div style="display:flex;gap:8px;margin-top:16px">
+     <button class="btn" style="flex:1" onclick="entrar()">Entrar</button>
+     <button class="btn sec" style="flex:1" onclick="registrarse()">Registrarme</button>
+   </div>
+   <p class="mut" style="margin-top:10px">¿Olvidaste tu contraseña? Entra con tu correo y usa «Entrar»; si no la recuerdas, avísale a XG Digital.</p>`);
+}
+window.entrar=async()=>{
+  const email=$('#a-email').value.trim(), pass=$('#a-pass').value;
+  if(!email||!pass){alert('Escribe tu correo y contraseña.');return;}
+  try{await auth.signInWithEmailAndPassword(email,pass);cerrar();}
+  catch(e){alert('No se pudo entrar: revisa tu correo y contraseña.');}
+};
+window.registrarse=async()=>{
+  const email=$('#a-email').value.trim(), pass=$('#a-pass').value, negocio=$('#a-negocio').value.trim();
+  if(!email||!pass||!negocio){alert('Para registrarte escribe correo, contraseña y el nombre de tu negocio.');return;}
+  try{
+    const cred=await auth.createUserWithEmailAndPassword(email,pass);
+    const uid=cred.user.uid, batch=db.batch();
+    batch.set(db.collection('rentas_duenos').doc(uid),{email,nombre:negocio,creado:Date.now()});
+    batch.set(db.collection('rentas_negocios').doc(uid),{nombre:negocio,planStatus:'activa',paidUntil:null});
+    await batch.commit();
+    cerrar(); alert('¡Cuenta creada! Ya puedes publicar tus propiedades.');
+  }catch(e){alert('No se pudo crear la cuenta: '+(e.code==='auth/email-already-in-use'?'ese correo ya está registrado, mejor entra con «Entrar».':'revisa tus datos e inténtalo de nuevo.'));}
+};
+function hojaCuenta(){
+  const mias=PROPS.filter(p=>p.ownerUid===user.uid);
+  hojaHtml(`<h2 class="sec">Mi cuenta</h2>
+   <p class="mut"><b>${esc(miNegocio?miNegocio.nombre:'')}</b> · ${esc(user.email)}${miNegocio&&miNegocio.paidUntil?` · Pagado hasta: ${esc(miNegocio.paidUntil)}`:''}</p>
+   ${suspendido()?'<div class="nota">⛔ Tu negocio está suspendido: tus propiedades están ocultas del catálogo. Contacta a XG Digital.</div>':''}
+   <button class="btn" style="width:100%;margin-top:12px" onclick="hojaPropForm()">➕ Publicar una propiedad</button>
+   <button class="btn sec" style="width:100%;margin-top:8px" onclick="abrirReservas()">📅 Mis reservas, calendario y estadísticas</button>
+   <button class="btn sec" style="width:100%;margin-top:8px" onclick="semilla()">🎬 Cargar negocios de ejemplo en mi cuenta</button>
+   <h2 class="sec" style="margin-top:20px">Mis propiedades (${mias.length})</h2>
+   ${mias.length?mias.map(p=>`<div class="mia">${imgSrc(p)?`<img src="${imgSrc(p)}">`:''}<div><b>${esc(p.nombre)}</b><div class="mut">${esc(p.zona)} · ${money(p.precio)}${p.sec==='noche'?'/noche':'/mes'}</div></div>
+     <button class="del" style="background:#eef5ee;color:var(--verde2)" onclick="hojaPropForm('${p.id}')">Editar</button>
+     <button class="del" onclick="borrarProp('${p.id}')">Borrar</button></div>`).join(''):'<p class="mut">Todavía no publicas ninguna.</p>'}
+   <button class="btn sec" style="width:100%;margin-top:18px" onclick="salir()">Cerrar sesión</button>`);
+}
+window.salir=async()=>{await auth.signOut();cerrar();};
+window.borrarProp=async id=>{
+  if(!confirm('¿Borrar esta propiedad? También se borran sus reservas y precios por fecha.'))return;
+  try{
+    const batch=db.batch();
+    batch.delete(db.collection('rentas_props').doc(id));
+    batch.delete(db.collection('rentas_ajustes').doc(id));
+    const rs=await db.collection('rentas_reservas').where('propId','==',id).get();
+    rs.docs.forEach(d=>{batch.delete(d.ref);batch.delete(db.collection('rentas_detalles').doc(d.id));});
+    await batch.commit();
+    delete ajustesCache[id]; delete reservasCache[id];
+    hojaCuenta();
+  }catch(e){alert('No se pudo borrar. Inténtalo de nuevo.');}
+};
+
+/* ===== Formulario de propiedad ===== */
+let formFotos=[], editId=null;
+function comprimirFoto(file,max,q){
+  return new Promise(res=>{
+    const img=new Image();
+    img.onload=()=>{const esc2=Math.min(1,(max||700)/Math.max(img.width,img.height));
+      const cv=document.createElement('canvas');cv.width=Math.round(img.width*esc2);cv.height=Math.round(img.height*esc2);
+      cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(img.src);res(cv.toDataURL('image/jpeg',q||0.6));};
+    img.onerror=()=>res(null);
+    img.src=URL.createObjectURL(file);
+  });
+}
+window.hojaPropForm=(id)=>{
+  if(suspendido()){alert('Tu negocio está suspendido; no puedes publicar ni editar hasta reactivarlo.');return;}
+  editId=id||null;
+  const p=id?PROPS.find(x=>x.id===id):null;
+  formFotos=p?JSON.parse(JSON.stringify(p.fotos||[])):[];
+  const v=(k,d)=>(p&&p[k]!=null)?p[k]:(d||'');
+  hojaHtml(`<h2 class="sec">${p?'Editar':'Publicar'} propiedad</h2>
+   <label class="f">Nombre de tu negocio</label><input class="in" id="p-dueno" value="${esc(v('dueno',miNegocio?miNegocio.nombre:''))}">
+   <label class="f">Tipo</label><select class="in" id="p-sec" onchange="pintarCamposTipo()">
+     <option value="noche" ${v('sec','noche')==='noche'?'selected':''}>Renta por noche</option>
+     <option value="mes" ${v('sec')==='mes'?'selected':''}>Renta por mes (vivienda)</option>
+     <option value="local" ${v('sec')==='local'?'selected':''}>Local comercial</option></select>
+   <label class="f">Nombre de la propiedad</label><input class="in" id="p-nombre" value="${esc(v('nombre'))}" placeholder="Ej. Cabaña El Pino">
+   <label class="f">Número dentro del negocio (opcional, ej. Cabaña 3)</label><input class="in" id="p-num" type="number" min="1" value="${v('num')}">
+   <label class="f">Zona</label><select class="in" id="p-zona">${ZONAS.map(z=>`<option ${v('zona')===z?'selected':''}>${z}</option>`).join('')}</select>
+   <label class="f">Precio ($ por noche o por mes)</label><input class="in" id="p-precio" type="number" min="0" value="${v('precio')}">
+   <label class="f">Tu WhatsApp (10 dígitos)</label><input class="in" id="p-tel" inputmode="numeric" value="${v('tel')}">
+   <label class="f">Descripción</label><textarea class="in" id="p-desc">${esc(v('desc'))}</textarea>
+   <div id="camposTipo"></div>
+   <label class="f">Amenidades</label>
+   <div class="checks">${AMENIDADES.map(a=>`<label><input type="checkbox" class="am-chk" value="${a}" ${p&&(p.amenidades||[]).includes(a)?'checked':''}>${a}</label>`).join('')}</div>
+   <label class="f">Fotos (máximo 5) — etiqueta cada foto con su amenidad para que el cliente la vea al tocarla</label>
+   <input class="in" type="file" id="p-fotos" accept="image/*" multiple onchange="agregarFotos(this)">
+   <div class="foto-prev" id="fotoPrev"></div>
+   <button class="btn" style="width:100%;margin-top:16px" onclick="guardarProp()">${p?'Guardar cambios':'Publicar propiedad'}</button>`);
+  pintarCamposTipo(p); pintarFotoPrev();
+};
+window.pintarCamposTipo=(p)=>{
+  const s=$('#p-sec').value; p=p||(editId?PROPS.find(x=>x.id===editId):null);
+  const v=(k,d)=>(p&&p[k]!=null)?p[k]:(d||'');
+  let h='';
+  if(s==='noche'){
+    h=`<label class="f">Personas</label><input class="in" id="p-personas" type="number" min="1" value="${v('personas',4)}">
+    <label class="f">Recámaras</label><input class="in" id="p-recamaras" type="number" min="0" value="${v('recamaras',2)}">
+    <label class="f">Baños</label><input class="in" id="p-banos" type="number" min="0" value="${v('banos',1)}">
+    <label class="f">Check-in (hora)</label><input class="in" id="p-checkin" value="${esc(v('checkin','15:00'))}">
+    <label class="f">Check-out (hora)</label><input class="in" id="p-checkout" value="${esc(v('checkout','12:00'))}">
+    <label class="f">Anticipo</label><input class="in" id="p-anticipo" value="${esc(v('anticipo','50% para apartar'))}">
+    <label class="f">Mínimo de noches</label><input class="in" id="p-minnoches" type="number" min="1" value="${v('minNoches',1)}">
+    <label class="f">Fiestas y ruido</label><input class="in" id="p-fiestas" value="${esc(v('fiestas','No se permiten fiestas'))}">`;
+  }else if(s==='mes'){
+    h=`<label class="f">Personas</label><input class="in" id="p-personas" type="number" min="1" value="${v('personas',3)}">
+    <label class="f">Recámaras</label><input class="in" id="p-recamaras" type="number" min="0" value="${v('recamaras',2)}">
+    <label class="f">Baños</label><input class="in" id="p-banos" type="number" min="0" value="${v('banos',1)}">
+    <label class="f">Depósito</label><input class="in" id="p-deposito" value="${esc(v('deposito','1 mes de depósito'))}">
+    <label class="f">Plazo mínimo</label><input class="in" id="p-plazo" value="${esc(v('plazo','Contrato mínimo 6 meses'))}">`;
+  }else{
+    h=`<label class="f">Superficie (m²)</label><input class="in" id="p-m2" type="number" min="0" value="${v('m2',50)}">
+    <label class="f">Giro permitido</label><input class="in" id="p-giro" value="${esc(v('giro','Comercio en general'))}">
+    <label class="f">Depósito</label><input class="in" id="p-deposito" value="${esc(v('deposito','1 mes de depósito'))}">
+    <label class="f">Plazo mínimo</label><input class="in" id="p-plazo" value="${esc(v('plazo','Contrato mínimo 12 meses'))}">`;
+  }
+  $('#camposTipo').innerHTML=h;
+};
+window.agregarFotos=async input=>{
+  const files=[...(input.files||[])].slice(0,5-formFotos.length);
+  for(const f of files){const d=await comprimirFoto(f,700,0.6); if(d)formFotos.push({src:d,tag:''});}
+  input.value=''; pintarFotoPrev();
+};
+window.pintarFotoPrev=()=>{
+  $('#fotoPrev').innerHTML=formFotos.map((f,i)=>`<div class="fp"><img src="${f.src}">
+    <select onchange="formFotos[${i}].tag=this.value"><option value="">Sin etiqueta</option>${AMENIDADES.map(a=>`<option value="${a}" ${f.tag===a?'selected':''}>${a}</option>`).join('')}</select>
+    <button onclick="formFotos.splice(${i},1);pintarFotoPrev()">Quitar</button></div>`).join('');
+};
+window.guardarProp=async()=>{
+  const s=$('#p-sec').value;
+  const telDig=($('#p-tel').value||'').replace(/\D/g,'');
+  const data={ownerUid:user.uid,dueno:$('#p-dueno').value.trim()||(miNegocio?miNegocio.nombre:''),sec:s,
+    nombre:$('#p-nombre').value.trim(),num:+($('#p-num').value||0)||null,zona:$('#p-zona').value,
+    precio:+($('#p-precio').value||0),tel:telDig?('52'+telDig.slice(-10)):'',
+    desc:$('#p-desc').value.trim(),amenidades:[...document.querySelectorAll('.am-chk:checked')].map(x=>x.value),
+    fotos:formFotos,actualizado:Date.now()};
+  if(!data.nombre||!data.precio){alert('Escribe al menos el nombre y el precio.');return;}
+  const g=id=>{const el=$('#'+id);return el?el.value:'';};
+  const gn=id=>+($('#'+id)?$('#'+id).value:0)||0;
+  if(s==='noche'){Object.assign(data,{personas:gn('p-personas'),recamaras:gn('p-recamaras'),banos:gn('p-banos'),checkin:g('p-checkin'),checkout:g('p-checkout'),anticipo:g('p-anticipo'),minNoches:gn('p-minnoches')||1,fiestas:g('p-fiestas')});}
+  if(s==='mes'){Object.assign(data,{personas:gn('p-personas'),recamaras:gn('p-recamaras'),banos:gn('p-banos'),deposito:g('p-deposito'),plazo:g('p-plazo')});}
+  if(s==='local'){Object.assign(data,{m2:gn('p-m2'),giro:g('p-giro'),deposito:g('p-deposito'),plazo:g('p-plazo')});}
+  try{
+    if(editId){await db.collection('rentas_props').doc(editId).update(data);}
+    else{data.creado=Date.now();await db.collection('rentas_props').add(data);}
+    alert('¡Propiedad guardada! Ya se ve en el catálogo.');
+    hojaCuenta();
+  }catch(e){alert('No se pudo guardar. Revisa tu conexión e inténtalo de nuevo.');}
+};
+</script>
+<script>
+/* ===== Mis reservas (solo las del dueño conectado) ===== */
+let resVista={y:null,m:null,dia:null};
+const noches=r=>Math.max(0,Math.round((new Date(r.salida+'T12:00')-new Date(r.entrada+'T12:00'))/86400000));
+const misProps=()=>PROPS.filter(p=>p.ownerUid===user.uid);
+const resActivas=()=>misReservas.filter(r=>r.estado!=='cancelada');
+function resDelDia(f,lista){return (lista||resActivas()).filter(r=>r.estado!=='cancelada'&&r.entrada<=f&&f<r.salida);}
+
+function calendarioResHtml(){
+  const ahora=new Date();
+  if(resVista.y===null){resVista.y=ahora.getFullYear();resVista.m=ahora.getMonth();}
+  const y=resVista.y,m=resVista.m;
+  const primero=new Date(y,m,1), diasMes=new Date(y,m+1,0).getDate(), arranca=primero.getDay();
+  let celdas='';
+  for(let i=0;i<arranca;i++)celdas+='<td></td>';
+  for(let d=1;d<=diasMes;d++){
+    const f=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+    const del=resDelDia(f), esHoy=f===hoyStr(), sel=resVista.dia===f;
+    celdas+=`<td class="${del.length?'ocup':''} ${esHoy?'hoy':''} ${sel?'sel':''}" ${del.length?`onclick="filtrarDia('${f}')"`:''}>${d}${del.length>1?`<span class="n">${del.length}</span>`:''}</td>`;
+    if((arranca+d)%7===0)celdas+='</tr><tr>';
+  }
+  return `<div style="display:flex;align-items:center;gap:8px;margin-top:4px">
+    <button class="btn sec" style="padding:7px 12px" onclick="moverMes(-1)">←</button>
+    <b style="flex:1;text-align:center;text-transform:capitalize">${MESES[m]} ${y}</b>
+    <button class="btn sec" style="padding:7px 12px" onclick="moverMes(1)">→</button></div>
+   <table class="cal"><tr><th>D</th><th>L</th><th>M</th><th>M</th><th>J</th><th>V</th><th>S</th></tr><tr>${celdas}</tr></table>
+   <p class="mini">Días en rojo = hay reserva. Toca un día para filtrar la lista${resVista.dia?` · <a href="#" onclick="filtrarDia(null);return false;">Quitar filtro (${resVista.dia})</a>`:''}.</p>`;
+}
+window.moverMes=d=>{resVista.m+=d;if(resVista.m<0){resVista.m=11;resVista.y--;}if(resVista.m>11){resVista.m=0;resVista.y++;}abrirReservas();};
+window.filtrarDia=f=>{resVista.dia=f;abrirReservas();};
+
+function resCard(r){
+  const det=misDetalles[r.id]||{};
+  const e=new Date(r.entrada+'T12:00'), s=new Date(r.salida+'T12:00');
+  const fmt=d=>d.getDate()+' '+MESES[d.getMonth()].slice(0,3);
+  const msg=encodeURIComponent(`Hola ${det.huesped||''}, te escribo por tu reserva en ${r.propNombre} (Rentas Santiago): entrada ${r.entrada}, salida ${r.salida}.`);
+  return `<div class="res"><div class="fch"><span>Entrada</span><b>${fmt(e)}</b><span>${e.getFullYear()}</span></div>
+   <div style="flex:1"><b>${esc(r.propNombre)}</b> <span class="estado ${r.estado}">${r.estado}</span>
+   <div class="mini">👤 ${esc(det.huesped||'—')} · 👥 ${det.personas||'—'} personas · 🌙 ${noches(r)} noche(s)</div>
+   <div class="mini">Salida: ${fmt(s)} ${s.getFullYear()}${det.anticipo?` · Anticipo: ${money(det.anticipo)}`:''}</div>
+   ${det.notas?`<div class="mini">📝 ${esc(det.notas)}</div>`:''}
+   <div style="margin-top:6px;display:flex;gap:6px">
+     ${det.tel?`<a class="btn" style="padding:7px 11px;font-size:13px;text-decoration:none;background:#22c55e" target="_blank" rel="noopener" href="https://wa.me/${det.tel}?text=${msg}">WhatsApp</a>`:''}
+     <button class="btn sec" style="padding:7px 11px;font-size:13px" onclick="borrarReserva('${r.id}')">Borrar</button>
+   </div></div></div>`;
+}
+window.borrarReserva=async id=>{
+  if(!confirm('¿Borrar esta reserva?'))return;
+  const batch=db.batch();
+  batch.delete(db.collection('rentas_reservas').doc(id));
+  batch.delete(db.collection('rentas_detalles').doc(id));
+  await batch.commit();
+  abrirReservas();
+};
+function statsHtml(){
+  const act=resActivas();
+  const ahora=new Date(); const meses=[];
+  for(let i=5;i>=0;i--){const d=new Date(ahora.getFullYear(),ahora.getMonth()-i,1);const clave=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');meses.push({etq:MESES[d.getMonth()].slice(0,3)+' '+d.getFullYear(),n:act.filter(r=>r.entrada.startsWith(clave)).length});}
+  const maxM=Math.max(1,...meses.map(x=>x.n));
+  const porProp={}; act.forEach(r=>{porProp[r.propNombre]=(porProp[r.propNombre]||0)+1;});
+  const props=Object.entries(porProp).sort((a,b)=>b[1]-a[1]); const maxP=Math.max(1,...props.map(x=>x[1]));
+  const anticipos=act.reduce((a,r)=>a+(+(misDetalles[r.id]||{}).anticipo||0),0);
+  const barra=(etq,n,max)=>`<div class="barra-stat"><div class="lbl"><span>${esc(etq)}</span><b>${n}</b></div><div class="tr"><div class="fl" style="width:${Math.round(n/max*100)}%"></div></div></div>`;
+  return `<h2 class="sec" style="margin-top:20px">📊 Mis estadísticas</h2>
+   <p class="mini" style="margin-bottom:6px">Reservas activas: <b>${act.length}</b> · Noches reservadas: <b>${act.reduce((a,r)=>a+noches(r),0)}</b> · Anticipos cobrados: <b>${money(anticipos)}</b></p>
+   <b class="mini">Reservas por mes (por fecha de entrada)</b>${meses.map(x=>barra(x.etq,x.n,maxM)).join('')}
+   <b class="mini">Reservas por propiedad</b>${props.length?props.map(x=>barra(x[0],x[1],maxP)).join(''):'<p class="mini">Todavía no hay reservas.</p>'}`;
+}
+
+/* ===== Fechas y precios del dueño ===== */
+let preVista={y:null,m:null,prop:null,sel:null};
+function seccionPreciosHtml(){
+  const propsN=misProps().filter(p=>p.sec==='noche');
+  if(!propsN.length)return '<p class="mut">No tienes propiedades de renta por noche.</p>';
+  if(!preVista.prop||!propsN.some(p=>p.id===preVista.prop))preVista.prop=propsN[0].id;
+  const p=propsN.find(x=>x.id===preVista.prop);
+  const ahora=new Date();
+  if(preVista.y===null){preVista.y=ahora.getFullYear();preVista.m=ahora.getMonth();}
+  const y=preVista.y,m=preVista.m;
+  const primero=new Date(y,m,1), diasMes=new Date(y,m+1,0).getDate(), arranca=primero.getDay();
+  let celdas='';
+  for(let i=0;i<arranca;i++)celdas+='<td></td>';
+  for(let d=1;d<=diasMes;d++){
+    const f=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+    const ed=estadoDia(p,f);
+    const cls=ed.estado==='libre'?'libre':ed.estado==='ocupada'?'ocupd':'cerr';
+    celdas+=`<td class="${cls} ${ed.especial?'esp':''} ${preVista.sel===f?'sel':''}" onclick="preDia('${f}');">${d}</td>`;
+    if((arranca+d)%7===0)celdas+='</tr><tr>';
+  }
+  let editor='';
+  if(preVista.sel){
+    const ed=estadoDia(p,preVista.sel), aj=(ajustesCache[p.id]||{})[preVista.sel]||{};
+    editor=`<div class="nota" style="margin-top:12px"><b>${fechaBonita(preVista.sel)}</b> — hoy: ${ed.estado==='ocupada'?'🔴 reservada':ed.estado==='cerrada'?'⚪ cerrada por ti':'🟢 abierta a '+money(ed.precio)+(ed.especial?' (especial)':'')}
+     <label class="f">Precio de esa noche ($, vacío = precio base ${money(p.precio)})</label>
+     <input class="in" id="a-precio" type="number" min="0" value="${aj.precio||''}" placeholder="${p.precio}">
+     <label class="f" style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="a-cerrada" ${aj.cerrada?'checked':''} style="width:19px;height:19px"> Cerrar esta fecha (no se renta)</label>
+     <div style="display:flex;gap:8px;margin-top:10px">
+       <button class="btn" style="flex:1" onclick="guardarAjusteDia()">Guardar</button>
+       <button class="btn sec" style="flex:1" onclick="quitarAjusteDia()">Quitar ajuste</button>
+     </div></div>`;
+  }
+  return `<label class="f">Propiedad</label>
+   <select class="in" onchange="preProp(this.value)">${propsN.map(x=>`<option value="${x.id}" ${x.id===p.id?'selected':''}>${esc(x.nombre)} — base ${money(x.precio)}/noche</option>`).join('')}</select>
+   <div style="display:flex;align-items:center;gap:8px;margin-top:10px">
+    <button class="btn sec" style="padding:6px 11px" onclick="preMes(-1)">←</button>
+    <b style="flex:1;text-align:center;text-transform:capitalize">${MESES[m]} ${y}</b>
+    <button class="btn sec" style="padding:6px 11px" onclick="preMes(1)">→</button></div>
+   <table class="cal"><tr><th>D</th><th>L</th><th>M</th><th>M</th><th>J</th><th>V</th><th>S</th></tr><tr>${celdas}</tr></table>
+   <div class="leyenda"><span><i style="background:#bfe6bf"></i>Abierta</span><span><i style="background:#f6c9c9"></i>Reservada</span><span><i style="background:#d8d2c4"></i>Cerrada</span><span><i style="background:#fff;box-shadow:inset 0 0 0 2px #d97706"></i>Precio especial</span></div>
+   ${editor}`;
+}
+window.preProp=async id=>{preVista.prop=id;preVista.sel=null;await cargarDisponibilidad(id);abrirReservas();};
+window.preMes=d=>{preVista.m+=d;if(preVista.m<0){preVista.m=11;preVista.y--;}if(preVista.m>11){preVista.m=0;preVista.y++;}abrirReservas();};
+window.preDia=f=>{preVista.sel=(preVista.sel===f?null:f);abrirReservas();};
+async function guardarAjustesProp(pid){
+  await db.collection('rentas_ajustes').doc(pid).set({ownerUid:user.uid,dias:ajustesCache[pid]||{}});
+  delete reservasCache[pid];
+}
+window.guardarAjusteDia=async()=>{
+  const pid=preVista.prop,f=preVista.sel; if(!pid||!f)return;
+  const precio=+($('#a-precio').value||0), cerrada=$('#a-cerrada').checked;
+  const aj={}; if(cerrada)aj.cerrada=true; if(precio>0)aj.precio=precio;
+  if(!ajustesCache[pid])ajustesCache[pid]={};
+  if(Object.keys(aj).length)ajustesCache[pid][f]=aj; else delete ajustesCache[pid][f];
+  await guardarAjustesProp(pid); abrirReservas();
+};
+window.quitarAjusteDia=async()=>{
+  const pid=preVista.prop,f=preVista.sel; if(!pid||!f)return;
+  if(ajustesCache[pid])delete ajustesCache[pid][f];
+  await guardarAjustesProp(pid); abrirReservas();
+};
+
+window.abrirReservas=async()=>{
+  if(!user){hojaAcceso();return;}
+  for(const p of misProps())await cargarDisponibilidad(p.id);
+  // Sincroniza la caché de ocupación con las reservas propias (por si cambió algo)
+  misProps().forEach(p=>{reservasCache[p.id]=misReservas.filter(r=>r.propId===p.id);});
+  const hoy=hoyStr();
+  let lista=misReservas.slice();
+  if(resVista.dia)lista=lista.filter(r=>r.entrada<=resVista.dia&&resVista.dia<r.salida);
+  const futuras=lista.filter(r=>r.salida>hoy).sort((a,b)=>a.entrada<b.entrada?-1:1);
+  const pasadas=lista.filter(r=>r.salida<=hoy).sort((a,b)=>a.entrada<b.entrada?1:-1).slice(0,10);
+  const propsOpts=misProps().map(p=>`<option value="${p.id}">${esc(p.nombre)}</option>`).join('');
+  hojaHtml(`<h2 class="sec">📅 Mis reservas</h2>
+   <p class="mut">Solo ves tus reservas y tus estadísticas: están amarradas a tu cuenta.</p>
+   ${calendarioResHtml()}
+   <h2 class="sec" style="margin-top:18px">${resVista.dia?'Reservas del '+resVista.dia:'Próximas reservas (de hoy en adelante)'}</h2>
+   ${futuras.length?futuras.map(resCard).join(''):'<p class="mut">No hay reservas próximas.</p>'}
+   ${!resVista.dia&&pasadas.length?`<h2 class="sec" style="margin-top:16px">Anteriores</h2>${pasadas.map(resCard).join('')}`:''}
+   ${statsHtml()}
+   <h2 class="sec" style="margin-top:20px">➕ Agregar reserva</h2>
+   ${misProps().length?`
+   <label class="f">Propiedad</label><select class="in" id="r-prop">${propsOpts}</select>
+   <label class="f">Nombre del huésped</label><input class="in" id="r-huesped" placeholder="Ej. Familia Pérez">
+   <label class="f">WhatsApp del huésped (10 dígitos)</label><input class="in" id="r-tel" inputmode="numeric" placeholder="81 0000 0000">
+   <label class="f">Entrada</label><input class="in" id="r-entrada" type="date">
+   <label class="f">Salida</label><input class="in" id="r-salida" type="date">
+   <label class="f">Personas</label><input class="in" id="r-personas" type="number" min="1" value="2">
+   <label class="f">Anticipo cobrado ($)</label><input class="in" id="r-anticipo" type="number" min="0" value="0">
+   <label class="f">Estado</label><select class="in" id="r-estado"><option value="confirmada">Confirmada</option><option value="pendiente">Pendiente</option><option value="cancelada">Cancelada</option></select>
+   <label class="f">Notas</label><input class="in" id="r-notas" placeholder="Opcional">
+   <button class="btn" style="width:100%;margin-top:14px" onclick="guardarReserva()">Guardar reserva</button>`:'<p class="mut">Primero publica una propiedad para poder agregarle reservas.</p>'}
+   <h2 class="sec" style="margin-top:22px">🗓️ Fechas y precios (renta por noche)</h2>
+   <p class="mut">Abre o cierra fechas y pon precio especial por noche. Sin ajuste, la fecha queda abierta al precio base.</p>
+   ${seccionPreciosHtml()}`);
+};
+$('#btnReservas').onclick=()=>abrirReservas();
+window.guardarReserva=async()=>{
+  if(suspendido()){alert('Tu negocio está suspendido; no puedes agregar reservas hasta reactivarlo.');return;}
+  const sel=$('#r-prop'), prop=misProps().find(p=>p.id===sel.value);
+  const huesped=$('#r-huesped').value.trim(), entrada=$('#r-entrada').value, salida=$('#r-salida').value;
+  const tel=($('#r-tel').value||'').replace(/\D/g,'');
+  if(!prop||!huesped||!entrada||!salida){alert('Faltan datos: propiedad, huésped, entrada y salida.');return;}
+  if(salida<=entrada){alert('La salida debe ser después de la entrada.');return;}
+  const ref=db.collection('rentas_reservas').doc();
+  const batch=db.batch();
+  batch.set(ref,{ownerUid:user.uid,propId:prop.id,propNombre:prop.nombre,entrada,salida,estado:$('#r-estado').value});
+  batch.set(db.collection('rentas_detalles').doc(ref.id),{ownerUid:user.uid,huesped,tel:tel?('52'+tel.slice(-10)):'',personas:+$('#r-personas').value||1,anticipo:+$('#r-anticipo').value||0,notas:$('#r-notas').value.trim()});
+  await batch.commit();
+  delete reservasCache[prop.id];
+  resVista.dia=null; const e=new Date(entrada+'T12:00'); resVista.y=e.getFullYear(); resVista.m=e.getMonth();
+  abrirReservas();
+};
+
+/* ===== Semilla de ejemplos (para probar la V2 con datos) ===== */
+window.semilla=async()=>{
+  if(suspendido()){alert('Tu negocio está suspendido.');return;}
+  if(misProps().length&&!confirm('Ya tienes propiedades. ¿Agregar también las de ejemplo? Se duplicarían los nombres.'))return;
+  const F=window.FOTOS||{};
+  const foto=(k,tags)=>F[k]?[{src:F[k],tag:tags&&tags[0]?tags[0]:''}]:[];
+  const gal=(arr)=>arr.filter(g=>F[g[0]]).map(g=>({src:F[g[0]],tag:(g[1]||[])[0]||''}));
+  const base={ownerUid:user.uid,tel:'528100000000',creado:Date.now()};
+  const defs=[
+   {sec:'noche',nombre:'Cabaña El Pino',dueno:'Cabañas Rivera',num:3,zona:'Cola de Caballo',precio:1800,personas:6,recamaras:3,banos:2,checkin:'15:00',checkout:'12:00',anticipo:'50% para apartar',minNoches:1,fiestas:'No se permiten fiestas; hora de silencio 23:00',amenidades:['Chimenea','Asador','WiFi','Estacionamiento','Vista a la sierra','Terraza'],desc:'Cabaña de madera entre pinos, a minutos de la cascada Cola de Caballo.',fotos:gal([['bosque',[]],['asador',['Asador']]])},
+   {sec:'noche',nombre:'Cabaña Vista Sierra',dueno:'Cabañas Rivera',num:4,zona:'Ciénega de González',precio:2500,personas:8,recamaras:4,banos:3,checkin:'15:00',checkout:'12:00',anticipo:'50% para apartar',minNoches:2,fiestas:'Eventos pequeños con aviso; hora de silencio 23:00',amenidades:['Alberca','Asador','WiFi','Estacionamiento','Vista a la sierra','Jacuzzi','Cocina equipada'],desc:'Cabaña moderna con alberca privada y vista abierta a la sierra.',fotos:gal([['alberca',['Alberca']],['albercaTarde',['Alberca']],['jacuzzi',['Jacuzzi']],['asador',['Asador']]])},
+   {sec:'noche',nombre:'Cabaña El Roble',dueno:'Cabañas Rivera',num:5,zona:'Cola de Caballo',precio:3200,personas:12,recamaras:5,banos:4,checkin:'15:00',checkout:'12:00',anticipo:'50% para apartar',minNoches:2,fiestas:'Eventos familiares con aviso; hora de silencio 23:00',amenidades:['Alberca','Asador','Chimenea','WiFi','Estacionamiento','Vista a la sierra','Cocina equipada'],desc:'La cabaña grande del negocio: dos pisos para grupos y familias numerosas.',fotos:gal([['grande',[]],['asador',['Asador']]])},
+   {sec:'noche',nombre:'Cabañita El Mirador',dueno:'Cabañas Rivera',num:1,zona:'Ciénega de González',precio:900,personas:2,recamaras:1,banos:1,checkin:'15:00',checkout:'12:00',anticipo:'$450 para apartar',minNoches:1,fiestas:'No se permiten fiestas',amenidades:['Jacuzzi','Vista a la sierra','Terraza'],desc:'Cabañita para dos en un mirador de la sierra.',fotos:gal([['mirador',['Vista a la sierra']],['jacuzzi',['Jacuzzi']]])},
+   {sec:'noche',nombre:'Cabaña El Encino',dueno:'Cabañas Rivera',num:2,zona:'Cola de Caballo',precio:1400,personas:4,recamaras:2,banos:1,checkin:'15:00',checkout:'12:00',anticipo:'$700 para apartar',minNoches:1,fiestas:'No se permiten fiestas',amenidades:['Asador','Chimenea','Estacionamiento','Terraza'],desc:'Cabaña mediana entre encinos, el tamaño justo para una familia pequeña.',fotos:gal([['encino',[]],['asador',['Asador']]])},
+   {sec:'mes',nombre:'Departamento en el Centro',dueno:'Lic. Mendoza',zona:'Centro',precio:7500,personas:3,recamaras:2,banos:1,deposito:'1 mes de depósito',plazo:'Contrato mínimo 6 meses',amenidades:['Cocina equipada','Lavandería','Estacionamiento'],desc:'Departamento amueblado a dos cuadras de la plaza principal.',fotos:gal([['depa',[]],['cocina',['Cocina equipada']]])},
+   {sec:'local',nombre:'Local comercial 60 m² — Los Cavazos',dueno:'Grupo Los Cavazos',zona:'Los Cavazos',precio:9000,m2:60,giro:'Artesanías, muebles y afines',deposito:'1 mes de depósito',plazo:'Contrato mínimo 12 meses',amenidades:['Estacionamiento'],desc:'Local a pie de carretera en la zona de mayor flujo de Los Cavazos.',fotos:gal([['local',[]],['localInt',[]]])}
+  ];
+  const ids={};
+  for(const d of defs){
+    const ref=await db.collection('rentas_props').add(Object.assign({},base,d));
+    ids[d.nombre]=ref.id;
+  }
+  const resDefs=[
+   ['Cabaña Vista Sierra','Familia González','2026-12-05','2026-12-07',6,1250,'confirmada','Llegan por la tarde.'],
+   ['Cabaña El Pino','Pareja Martínez','2026-12-12','2026-12-14',2,900,'confirmada',''],
+   ['Cabaña Vista Sierra','Familia Cantú','2026-12-24','2026-12-27',8,2500,'confirmada','Reserva de Navidad.'],
+   ['Cabaña El Roble','Familia Oyervides','2026-12-31','2027-01-02',10,3200,'confirmada','Año Nuevo.']
+  ];
+  for(const [pn,hu,en,sa,pe,an,es,no] of resDefs){
+    const ref=db.collection('rentas_reservas').doc();
+    const batch=db.batch();
+    batch.set(ref,{ownerUid:user.uid,propId:ids[pn],propNombre:pn,entrada:en,salida:sa,estado:es});
+    batch.set(db.collection('rentas_detalles').doc(ref.id),{ownerUid:user.uid,huesped:hu,tel:'528100000000',personas:pe,anticipo:an,notas:no});
+    await batch.commit();
+  }
+  // Precios especiales de ejemplo
+  await db.collection('rentas_ajustes').doc(ids['Cabaña Vista Sierra']).set({ownerUid:user.uid,dias:{'2026-12-24':{precio:3500},'2026-12-25':{precio:3500},'2026-12-26':{precio:3500},'2026-12-31':{precio:3800},'2027-01-01':{precio:3800}}});
+  ajustesCache={}; reservasCache={};
+  alert('¡Ejemplos cargados en tu cuenta! Revisa el catálogo y tus reservas.');
+  hojaCuenta();
+};
+
+/* ===== Arranque ===== */
+db.collection('rentas_negocios').onSnapshot(s=>{
+  NEGOCIOS={}; s.docs.forEach(d=>NEGOCIOS[d.id]=d.data());
+  render(); pintarBarra();
+},()=>{});
+db.collection('rentas_props').onSnapshot(s=>{
+  PROPS=s.docs.map(d=>Object.assign({id:d.id},d.data()));
+  render();
+},()=>{});
+let unsubRes=[],unsubDet=[],unsubNeg=null;
+auth.onAuthStateChanged(async u=>{
+  user=u||null;
+  unsubRes.forEach(f=>f()); unsubRes=[]; unsubDet.forEach(f=>f()); unsubDet=[];
+  if(unsubNeg){unsubNeg();unsubNeg=null;}
+  misReservas=[]; misDetalles={}; miNegocio=null;
+  if(user){
+    unsubNeg=db.collection('rentas_negocios').doc(user.uid).onSnapshot(d=>{miNegocio=d.exists?d.data():null;pintarBarra();});
+    unsubRes.push(db.collection('rentas_reservas').where('ownerUid','==',user.uid).onSnapshot(s=>{misReservas=s.docs.map(d=>Object.assign({id:d.id},d.data()));}));
+    unsubDet.push(db.collection('rentas_detalles').where('ownerUid','==',user.uid).onSnapshot(s=>{misDetalles={};s.docs.forEach(d=>misDetalles[d.id]=d.data());}));
+  }
+  pintarBarra(); render();
+});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+rules_version = '2';
+
+// Mi Tienda Digital V2 + Rentas Santiago V2 — XG Digital
+// Proyecto: mi-tienda-digital-bf6fd
+//
+// Resumen:
+// - Cualquiera puede VER el documento de una tienda y su catálogo (modo cliente, liga ?tienda=<slug>).
+// - Solo el dueño (request.auth.uid == store.ownerUid) puede escribir en su tienda
+//   y leer/escribir sus pedidos y actividades.
+// - Control de suscripción (XG Digital): cada tienda tiene planStatus
+//   ("activa" | "suspendida") y paidUntil. Si está suspendida, el dueño ya no
+//   puede escribir (la app además muestra el aviso y oculta el catálogo a clientes).
+// - La cuenta administradora de XG Digital (ADMIN) puede listar todas las
+//   tiendas y actualizar su planStatus/paidUntil.
+// - Los slugs se pueden leer públicamente (para resolver la liga) y solo los puede
+//   crear un usuario autenticado, apuntando a una tienda que ya le pertenece.
+// - Todo lo demás queda denegado.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function storeData(storeId) {
+      return get(/databases/$(database)/documents/stores/$(storeId)).data;
+    }
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'ggarmar72@gmail.com';
+    }
+    function isOwner(storeId) {
+      return request.auth != null
+        && storeData(storeId).ownerUid == request.auth.uid;
+    }
+    function storeActive(storeId) {
+      return storeData(storeId).get('planStatus', 'activa') != 'suspendida';
+    }
+    function ownerCanWrite(storeId) {
+      return isOwner(storeId) && storeActive(storeId);
+    }
+
+    // Resolución pública de la liga: ?tienda=<slug> → storeId.
+    match /slugs/{slug} {
+      allow get: if true;          // cualquiera puede resolver una liga
+      allow list: if false;        // pero no enumerar todos los slugs
+      // Crear el slug solo si el usuario está autenticado y la tienda destino
+      // ya existe y es suya (la app crea primero la tienda y luego el slug).
+      allow create: if request.auth != null
+        && request.resource.data.storeId is string
+        && storeData(request.resource.data.storeId).ownerUid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    match /stores/{storeId} {
+      // Lectura pública del documento de la tienda (nombre, WhatsApp, horario,
+      // logo…) para el modo cliente. Listar la colección: solo el dueño (su
+      // propia tienda, para localizarla al entrar) o el administrador.
+      allow get: if true;
+      allow list: if isAdmin()
+        || (request.auth != null && resource.data.ownerUid == request.auth.uid);
+
+      // Crear la tienda: el documento debe nacer ya asignado a quien lo crea.
+      allow create: if request.auth != null
+        && request.resource.data.ownerUid == request.auth.uid;
+
+      // Editar: el dueño (sin transferir la tienda a otra cuenta) o el
+      // administrador de XG Digital (para planStatus/paidUntil).
+      allow update: if isAdmin()
+        || (request.auth != null
+          && resource.data.ownerUid == request.auth.uid
+          && request.resource.data.ownerUid == request.auth.uid);
+
+      allow delete: if false;
+
+      // Catálogo: lectura pública (modo cliente); escritura solo del dueño
+      // y solo si la tienda no está suspendida.
+      match /products/{productId} {
+        allow get, list: if true;
+        allow create, update, delete: if ownerCanWrite(storeId);
+      }
+
+      // Pedidos: privados. El dueño siempre puede LEERLOS; escribirlos solo
+      // si la tienda no está suspendida.
+      match /orders/{orderId} {
+        allow get, list: if isOwner(storeId);
+        allow create, update, delete: if ownerCanWrite(storeId);
+      }
+
+      // Actividades de la agenda: privadas, misma regla que los pedidos.
+      match /activities/{activityId} {
+        allow get, list: if isOwner(storeId);
+        allow create, update, delete: if ownerCanWrite(storeId);
+      }
+    }
+
+
+    // ================= Rentas Santiago V2 — XG Digital =================
+    // - Catálogo público: cualquiera puede ver propiedades, negocios (sin
+    //   correo), fechas cerradas/precios especiales y las fechas ocupadas.
+    // - Los datos privados del huésped (nombre, WhatsApp, anticipo, notas)
+    //   viven en rentas_detalles y SOLO los lee su dueño o el administrador.
+    // - Cada dueño escribe solo lo suyo (ownerUid == su uid) y solo si su
+    //   negocio no está suspendido. El administrador suspende/reactiva y
+    //   anota paidUntil en rentas_negocios.
+
+    function negocioData(uid) {
+      return get(/databases/$(database)/documents/rentas_negocios/$(uid)).data;
+    }
+    function negocioActivo(uid) {
+      return negocioData(uid).get('planStatus', 'activa') != 'suspendida';
+    }
+    function duenoPuedeEscribir() {
+      return request.auth != null && negocioActivo(request.auth.uid);
+    }
+
+    match /rentas_negocios/{uid} {
+      allow get, list: if true;
+      allow create: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.planStatus == 'activa';
+      allow update: if isAdmin()
+        || (request.auth != null && request.auth.uid == uid
+            && request.resource.data.planStatus == resource.data.planStatus
+            && request.resource.data.paidUntil == resource.data.paidUntil);
+      allow delete: if false;
+    }
+
+    match /rentas_duenos/{uid} {
+      allow get, list: if isAdmin() || (request.auth != null && request.auth.uid == uid);
+      allow create: if request.auth != null && request.auth.uid == uid;
+      allow update: if request.auth != null && request.auth.uid == uid;
+      allow delete: if false;
+    }
+
+    match /rentas_props/{propId} {
+      allow get, list: if true;
+      allow create: if duenoPuedeEscribir()
+        && request.resource.data.ownerUid == request.auth.uid;
+      allow update: if isAdmin()
+        || (duenoPuedeEscribir()
+            && resource.data.ownerUid == request.auth.uid
+            && request.resource.data.ownerUid == request.auth.uid);
+      allow delete: if isAdmin()
+        || (duenoPuedeEscribir() && resource.data.ownerUid == request.auth.uid);
+    }
+
+    match /rentas_reservas/{resId} {
+      // Documento ligero y público (solo fechas y estado): alimenta el
+      // calendario de disponibilidad del cliente. Sin datos del huésped.
+      allow get, list: if true;
+      allow create: if duenoPuedeEscribir()
+        && request.resource.data.ownerUid == request.auth.uid;
+      allow update, delete: if isAdmin()
+        || (duenoPuedeEscribir() && resource.data.ownerUid == request.auth.uid);
+    }
+
+    match /rentas_detalles/{resId} {
+      allow get, list: if isAdmin()
+        || (request.auth != null && resource.data.ownerUid == request.auth.uid);
+      allow create: if duenoPuedeEscribir()
+        && request.resource.data.ownerUid == request.auth.uid;
+      allow update, delete: if isAdmin()
+        || (duenoPuedeEscribir() && resource.data.ownerUid == request.auth.uid);
+    }
+
+    match /rentas_ajustes/{propId} {
+      allow get, list: if true;
+      allow create, update, delete: if isAdmin()
+        || (duenoPuedeEscribir() && request.resource.data.ownerUid == request.auth.uid);
+    }
+
+    // Todo lo demás, denegado.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
