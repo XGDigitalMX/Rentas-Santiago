@@ -87,6 +87,13 @@ h2.sec{font-size:18px;margin:4px 0 10px}
 .barra-stat .tr{background:#eee9dc;border-radius:99px;height:10px}
 .barra-stat .fl{background:var(--verde);border-radius:99px;height:10px}
 .mini{font-size:12.5px;color:var(--mut)}
+.cal td.libre{background:#e7f6e7;cursor:pointer;font-weight:600}
+.cal td.ocupd{background:#fde8e8;color:#b91c1c;font-weight:700}
+.cal td.cerr{background:#e5e0d5;color:#8a8378;text-decoration:line-through}
+.cal td.esp{box-shadow:inset 0 0 0 2px var(--ambar)}
+.cal td.pas{opacity:.38}
+.leyenda{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:6px}
+.leyenda i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 </style>
 </head>
 <body>
@@ -141,6 +148,8 @@ const EJEMPLOS=[
  {id:'e1',sec:'noche',nombre:'Cabaña El Pino',dueno:'Cabañas Rivera',zona:'Cola de Caballo',precio:1800,personas:6,recamaras:3,banos:2,foto:'bosque',tel:'528100000000',checkin:'15:00',checkout:'12:00',anticipo:'50% para apartar',minNoches:1,fiestas:'No se permiten fiestas; hora de silencio 23:00',amenidades:['Chimenea','Asador','WiFi','Estacionamiento','Vista a la sierra','Terraza'],desc:'Cabaña de madera entre pinos, a minutos de la cascada Cola de Caballo. Ideal para familias que buscan descansar en la sierra.'},
  {id:'e2',sec:'noche',nombre:'Cabaña Vista Sierra',dueno:'Cabañas Rivera',zona:'Ciénega de González',precio:2500,personas:8,recamaras:4,banos:3,foto:'alberca',tel:'528100000000',checkin:'15:00',checkout:'12:00',anticipo:'50% para apartar',minNoches:2,fiestas:'Eventos pequeños con aviso; hora de silencio 23:00',amenidades:['Alberca','Asador','WiFi','Estacionamiento','Vista a la sierra','Jacuzzi','Cocina equipada'],desc:'Cabaña moderna con alberca privada y vista abierta a la sierra. Atardeceres espectaculares y cielo estrellado.'},
  {id:'e3',sec:'noche',nombre:'Cabaña La Nogalera',dueno:'Familia Aguirre',zona:'El Cercado',precio:1200,personas:4,recamaras:2,banos:1,foto:'nogalera',tel:'528100000000',checkin:'14:00',checkout:'12:00',anticipo:'$500 para apartar',minNoches:1,fiestas:'No se permiten fiestas',amenidades:['Asador','Estacionamiento','Acepta mascotas','Terraza'],desc:'Cabaña sencilla y cómoda bajo los nogales, cerca de la presa La Boca. Perfecta para una escapada de fin de semana.'},
+ {id:'e10',sec:'noche',nombre:'Cabaña El Roble',dueno:'Cabañas Rivera',zona:'Cola de Caballo',precio:3200,personas:12,recamaras:5,banos:4,foto:'grande',tel:'528100000000',checkin:'15:00',checkout:'12:00',anticipo:'50% para apartar',minNoches:2,fiestas:'Eventos familiares con aviso; hora de silencio 23:00',amenidades:['Alberca','Asador','Chimenea','WiFi','Estacionamiento','Vista a la sierra','Cocina equipada'],desc:'La cabaña grande del negocio: dos pisos para grupos y familias numerosas, con terraza amplia y jardín.'},
+ {id:'e11',sec:'noche',nombre:'Cabañita El Mirador',dueno:'Cabañas Rivera',zona:'Ciénega de González',precio:900,personas:2,recamaras:1,banos:1,foto:'mirador',tel:'528100000000',checkin:'15:00',checkout:'12:00',anticipo:'$450 para apartar',minNoches:1,fiestas:'No se permiten fiestas',amenidades:['Jacuzzi','Vista a la sierra','Terraza'],desc:'Cabañita para dos en un mirador de la sierra. La favorita de las parejas.'},
  {id:'e4',sec:'mes',nombre:'Departamento en el Centro',dueno:'Lic. Mendoza',zona:'Centro',precio:7500,personas:3,recamaras:2,banos:1,foto:'depa',tel:'528100000000',deposito:'1 mes de depósito',plazo:'Contrato mínimo 6 meses',amenidades:['Cocina equipada','Lavandería','Estacionamiento'],desc:'Departamento amueblado a dos cuadras de la plaza principal. Incluye agua e internet.'},
  {id:'e5',sec:'mes',nombre:'Casa en El Cercado',dueno:'Lic. Mendoza',zona:'El Cercado',precio:12000,personas:5,recamaras:3,banos:2,foto:'casa',tel:'528100000000',deposito:'1 mes de depósito',plazo:'Contrato mínimo 12 meses',amenidades:['Cocina equipada','Estacionamiento','Terraza','Acepta mascotas'],desc:'Casa amplia con patio, en zona tranquila de El Cercado. Ideal para familia.'},
  {id:'e6',sec:'mes',nombre:'Departamento Los Cavazos',dueno:'Lic. Mendoza',zona:'Los Cavazos',precio:6800,personas:2,recamaras:1,banos:1,foto:'depa',tel:'528100000000',deposito:'1 mes de depósito',plazo:'Contrato mínimo 6 meses',amenidades:['Aire acondicionado','Cocina equipada'],desc:'Departamento compacto sobre la zona comercial de Los Cavazos, ideal para quien trabaja en la zona.'},
@@ -155,6 +164,8 @@ const GALERIAS={
  e1:[{f:'bosque',tags:[]},{f:'asador',tags:['Asador','Terraza','Chimenea']}],
  e2:[{f:'alberca',tags:['Alberca']},{f:'albercaTarde',tags:['Alberca']},{f:'jacuzzi',tags:['Jacuzzi','Vista a la sierra']},{f:'asador',tags:['Asador']}],
  e3:[{f:'nogalera',tags:[]},{f:'asador',tags:['Asador','Terraza']}],
+ e10:[{f:'grande',tags:[]},{f:'asador',tags:['Asador','Terraza']}],
+ e11:[{f:'mirador',tags:['Vista a la sierra']},{f:'jacuzzi',tags:['Jacuzzi']}],
  e4:[{f:'depa',tags:[]},{f:'cocina',tags:['Cocina equipada']}],
  e5:[{f:'casa',tags:[]},{f:'depa',tags:[]},{f:'cocina',tags:['Cocina equipada']}],
  e6:[{f:'depa',tags:[]},{f:'cocina',tags:['Cocina equipada']}],
@@ -194,14 +205,55 @@ function render(){
    <article class="card" data-id="${p.id}">
      <img src="${imgSrc(p)}" alt="${p.nombre}">
      <div class="b"><h3>${p.nombre}</h3><div class="zona">📍 ${p.zona}, Santiago, N.L.</div>
+     ${p.dueno?`<div class="datos">🏢 ${p.dueno}</div>`:''}
      <div class="precio">${precioTxt(p)}</div><div class="datos">${datosTxt(p)}</div>
      <div class="chips">${(p.amenidades||[]).slice(0,4).map(a=>`<span class="chip">${a}</span>`).join('')}</div></div>
    </article>`).join('');
   $('#vacio').innerHTML=list.length?'':`<div class="empty">No hay propiedades con esos filtros en esta sección todavía.</div>`;
   document.querySelectorAll('.card').forEach(c=>c.onclick=()=>detalle(c.dataset.id));
 }
+/* Calendario del cliente: disponibilidad y precio por fecha */
+let detalleId=null, cliVista={y:null,m:null,sel:null};
+function calendarioClienteHtml(p){
+  const ahora=new Date();
+  if(cliVista.y===null){cliVista.y=ahora.getFullYear();cliVista.m=ahora.getMonth();}
+  const y=cliVista.y,m=cliVista.m;
+  const primero=new Date(y,m,1), diasMes=new Date(y,m+1,0).getDate(), arranca=primero.getDay();
+  const hoy=hoyStr();
+  let celdas='';
+  for(let i=0;i<arranca;i++)celdas+='<td></td>';
+  for(let d=1;d<=diasMes;d++){
+    const f=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+    const ed=estadoDia(p,f);
+    const cls=f<hoy?'pas':(ed.estado==='libre'?'libre':ed.estado==='ocupada'?'ocupd':'cerr');
+    celdas+=`<td class="${cls} ${ed.especial?'esp':''} ${cliVista.sel===f?'sel':''}" ${f>=hoy?`onclick="cliDia('${f}')"`:''}>${d}</td>`;
+    if((arranca+d)%7===0)celdas+='</tr><tr>';
+  }
+  let linea='';
+  if(cliVista.sel){
+    const ed=estadoDia(p,cliVista.sel);
+    linea=ed.estado==='libre'
+      ?`<div class="nota">📅 <b>${fechaBonita(cliVista.sel)}</b>: disponible — <b>${money(ed.precio)}</b> la noche${ed.especial?' (precio especial de esa fecha)':''}. Confírmalo por WhatsApp con el dueño.</div>`
+      :ed.estado==='ocupada'
+      ?`<div class="nota">📅 <b>${fechaBonita(cliVista.sel)}</b>: ya está reservada. Prueba con otra fecha.</div>`
+      :`<div class="nota">📅 <b>${fechaBonita(cliVista.sel)}</b>: el dueño no abrió esta fecha.</div>`;
+  }
+  return `<h3 style="margin-top:16px;font-size:16px">📅 Disponibilidad y precio por fecha</h3>
+   <div style="display:flex;align-items:center;gap:8px;margin-top:6px">
+    <button class="btn sec" style="padding:6px 11px" onclick="cliMes(-1)">←</button>
+    <b style="flex:1;text-align:center;text-transform:capitalize">${MESES[m]} ${y}</b>
+    <button class="btn sec" style="padding:6px 11px" onclick="cliMes(1)">→</button></div>
+   <table class="cal"><tr><th>D</th><th>L</th><th>M</th><th>M</th><th>J</th><th>V</th><th>S</th></tr><tr>${celdas}</tr></table>
+   <div class="leyenda"><span><i style="background:#bfe6bf"></i>Disponible</span><span><i style="background:#f6c9c9"></i>Reservada</span><span><i style="background:#d8d2c4"></i>No abierta</span><span><i style="background:#fff;box-shadow:inset 0 0 0 2px #d97706"></i>Precio especial</span></div>
+   ${linea}`;
+}
+window.cliMes=d=>{cliVista.m+=d;if(cliVista.m<0){cliVista.m=11;cliVista.y--;}if(cliVista.m>11){cliVista.m=0;cliVista.y++;}detalle(detalleId);};
+window.cliDia=f=>{cliVista.sel=(cliVista.sel===f?null:f);detalle(detalleId);};
+
 function detalle(id){
   const p=todas().find(x=>x.id===id); if(!p)return;
+  if(detalleId!==id){cliVista={y:null,m:null,sel:null};}
+  detalleId=id;
   let filas='';
   if(p.sec==='noche'){
     filas=`<tr><td>Check-in</td><td><b>${p.checkin} hrs</b></td></tr><tr><td>Check-out</td><td><b>${p.checkout} hrs</b></td></tr>
@@ -214,7 +266,12 @@ function detalle(id){
     filas=`<tr><td>Renta mensual</td><td><b>${money(p.precio)}</b></td></tr><tr><td>Superficie</td><td>${p.m2} m²</td></tr>
     <tr><td>Giro permitido</td><td>${p.giro}</td></tr><tr><td>Depósito</td><td>${p.deposito}</td></tr><tr><td>Plazo</td><td>${p.plazo}</td></tr>`;
   }
-  const msg=encodeURIComponent(`Hola, vi tu propiedad "${p.nombre}" en Rentas Santiago (${p.zona}) y me interesa. ¿Sigue disponible?`);
+  const selLibre=p.sec==='noche'&&cliVista.sel&&estadoDia(p,cliVista.sel).estado==='libre';
+  const msg=encodeURIComponent(selLibre
+    ?`Hola, vi tu propiedad "${p.nombre}" en Rentas Santiago (${p.zona}) y me interesa para el ${fechaBonita(cliVista.sel)}. ¿Sigue disponible?`
+    :`Hola, vi tu propiedad "${p.nombre}" en Rentas Santiago (${p.zona}) y me interesa. ¿Sigue disponible?`);
+  const calHtml=p.sec==='noche'?calendarioClienteHtml(p):'';
+  const hermanas=p.dueno?todas().filter(x=>x.dueno===p.dueno&&x.id!==p.id):[];
   const chipsHtml=(p.amenidades||[]).map(a=>{
     const conFoto=fotosDeAmenidad(p,a).length>0;
     return conFoto?`<span class="chip foto" onclick="abrirGaleria('${p.id}','${a}')">📷 ${a}</span>`:`<span class="chip">${a}</span>`;
@@ -227,6 +284,8 @@ function detalle(id){
    <table class="det">${filas}</table>
    <div class="mut" style="margin-top:6px">Toca una amenidad con 📷 para ver sus fotos; toca la foto principal para ver la galería completa.</div>
    <div class="chips">${chipsHtml}</div>
+   ${calHtml}
+   ${hermanas.length?`<h3 style="margin-top:16px;font-size:15px">🏢 Más de ${p.dueno} (${hermanas.length+1} propiedades)</h3><div class="chips">${hermanas.map(x=>`<span class="chip foto" onclick="detalle('${x.id}')">${x.nombre} · ${money(x.precio)}</span>`).join('')}</div>`:''}
    <a class="wa" target="_blank" rel="noopener" href="https://wa.me/${p.tel}?text=${msg}">💬 Preguntar por WhatsApp</a>
    <div class="nota">El trato es directo con el dueño. Rentas Santiago solo pone el contacto; confirma precio y disponibilidad antes de apartar.</div></div>`;
   $('#modal').classList.add('on');
@@ -310,6 +369,28 @@ window.guardarProp=async()=>{
   cerrar(); render(); alert('¡Propiedad publicada en esta demo!');
 };
 window.borrarProp=id=>{mias=mias.filter(p=>p.id!==id);localStorage.setItem(KEY,JSON.stringify(mias));cerrar();render();};
+
+/* ===== Disponibilidad y precio por fecha =====
+   El dueño abre/cierra fechas y pone precio especial por noche.
+   Sin ajuste, la fecha está abierta al precio base. Las reservas ocupan. */
+const PKEY='rentas-santiago-precios-v1';
+let ajustes={}; try{ajustes=JSON.parse(localStorage.getItem(PKEY)||'{}');}catch(e){ajustes={};}
+const AJUSTES_EJEMPLO={
+ e2:{'2026-12-24':{precio:3500},'2026-12-25':{precio:3500},'2026-12-26':{precio:3500},'2026-12-31':{precio:3800},'2027-01-01':{precio:3800}},
+ e10:{'2026-12-31':{precio:4500},'2027-01-01':{precio:4500},'2026-12-18':{cerrada:true},'2026-12-19':{cerrada:true}}
+};
+function ajustesDe(pid){return Object.assign({},AJUSTES_EJEMPLO[pid]||{},ajustes[pid]||{});}
+function guardarAjustes(){try{localStorage.setItem(PKEY,JSON.stringify(ajustes));}catch(e){}}
+function estadoDia(p,f){
+  const aj=ajustesDe(p.id)[f];
+  const ocup=reservas.some(r=>r.propId===p.id&&r.estado!=='cancelada'&&r.entrada<=f&&f<r.salida);
+  if(ocup)return{estado:'ocupada',precio:p.precio,especial:false};
+  if(aj&&aj.cerrada)return{estado:'cerrada',precio:p.precio,especial:false};
+  if(aj&&aj.precio)return{estado:'libre',precio:aj.precio,especial:true};
+  return{estado:'libre',precio:p.precio,especial:false};
+}
+const DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+function fechaBonita(f){const d=new Date(f+'T12:00');return DIAS[d.getDay()]+' '+d.getDate()+' de '+MESES[d.getMonth()]+' de '+d.getFullYear();}
 
 /* ===== Reservas del dueño (demo local) ===== */
 const RKEY='rentas-santiago-reservas-v1';
@@ -442,6 +523,9 @@ window.abrirReservas=()=>{
      <button class="btn sec" style="flex:1" onclick="cargarResEjemplos()">🎬 Cargar reservas de ejemplo</button>
      <button class="btn sec" style="flex:1" onclick="borrarResEjemplos()">🧹 Borrar ejemplos</button>
    </div>
+   <h2 class="sec" style="margin-top:22px">🗓️ Fechas y precios (renta por noche)</h2>
+   <p class="mut">Abre o cierra fechas y pon precio especial por noche (fines de semana, Navidad, puentes). Sin ajuste, la fecha queda abierta al precio base; las reservas ocupan solas.</p>
+   ${seccionPreciosHtml()}
   </div>`;
   $('#modal').classList.add('on');
 };
@@ -456,6 +540,66 @@ window.guardarReserva=()=>{
   guardarReservas();
   resVista.dia=null; const e=new Date(entrada+'T12:00'); resVista.y=e.getFullYear(); resVista.m=e.getMonth();
   abrirReservas();
+};
+
+/* ===== Fechas y precios del dueño ===== */
+let preVista={y:null,m:null,prop:null,sel:null};
+function seccionPreciosHtml(){
+  const propsN=propsScope().filter(p=>p.sec==='noche');
+  if(!propsN.length)return '<p class="mut">Este dueño no tiene propiedades de renta por noche.</p>';
+  if(!preVista.prop||!propsN.some(p=>p.id===preVista.prop))preVista.prop=propsN[0].id;
+  const p=propsN.find(x=>x.id===preVista.prop);
+  const ahora=new Date();
+  if(preVista.y===null){preVista.y=ahora.getFullYear();preVista.m=ahora.getMonth();}
+  const y=preVista.y,m=preVista.m;
+  const primero=new Date(y,m,1), diasMes=new Date(y,m+1,0).getDate(), arranca=primero.getDay();
+  let celdas='';
+  for(let i=0;i<arranca;i++)celdas+='<td></td>';
+  for(let d=1;d<=diasMes;d++){
+    const f=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+    const ed=estadoDia(p,f);
+    const cls=ed.estado==='libre'?'libre':ed.estado==='ocupada'?'ocupd':'cerr';
+    celdas+=`<td class="${cls} ${ed.especial?'esp':''} ${preVista.sel===f?'sel':''}" onclick="preDia('${f}')">${d}</td>`;
+    if((arranca+d)%7===0)celdas+='</tr><tr>';
+  }
+  let editor='';
+  if(preVista.sel){
+    const ed=estadoDia(p,preVista.sel), aj=ajustesDe(p.id)[preVista.sel]||{};
+    editor=`<div class="nota" style="margin-top:12px"><b>${fechaBonita(preVista.sel)}</b> — hoy: ${ed.estado==='ocupada'?'🔴 reservada':ed.estado==='cerrada'?'⚪ cerrada por ti':'🟢 abierta a '+money(ed.precio)+(ed.especial?' (especial)':'')}
+     <label class="f">Precio de esa noche ($, vacío = precio base ${money(p.precio)})</label>
+     <input class="in" id="a-precio" type="number" min="0" value="${aj.precio||''}" placeholder="${p.precio}">
+     <label class="f" style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="a-cerrada" ${aj.cerrada?'checked':''} style="width:19px;height:19px"> Cerrar esta fecha (no se renta)</label>
+     <div style="display:flex;gap:8px;margin-top:10px">
+       <button class="btn" style="flex:1" onclick="guardarAjusteDia()">Guardar</button>
+       <button class="btn sec" style="flex:1" onclick="quitarAjusteDia()">Quitar ajuste</button>
+     </div></div>`;
+  }
+  return `<label class="f">Propiedad</label>
+   <select class="in" onchange="preProp(this.value)">${propsN.map(x=>`<option value="${x.id}" ${x.id===p.id?'selected':''}>${x.nombre} — base ${money(x.precio)}/noche</option>`).join('')}</select>
+   <div style="display:flex;align-items:center;gap:8px;margin-top:10px">
+    <button class="btn sec" style="padding:6px 11px" onclick="preMes(-1)">←</button>
+    <b style="flex:1;text-align:center;text-transform:capitalize">${MESES[m]} ${y}</b>
+    <button class="btn sec" style="padding:6px 11px" onclick="preMes(1)">→</button></div>
+   <table class="cal"><tr><th>D</th><th>L</th><th>M</th><th>M</th><th>J</th><th>V</th><th>S</th></tr><tr>${celdas}</tr></table>
+   <div class="leyenda"><span><i style="background:#bfe6bf"></i>Abierta</span><span><i style="background:#f6c9c9"></i>Reservada</span><span><i style="background:#d8d2c4"></i>Cerrada</span><span><i style="background:#fff;box-shadow:inset 0 0 0 2px #d97706"></i>Precio especial</span></div>
+   <p class="mini" style="margin-top:6px">Toca un día para abrirlo, cerrarlo o cambiarle el precio.</p>
+   ${editor}`;
+}
+window.preProp=id=>{preVista.prop=id;preVista.sel=null;abrirReservas();};
+window.preMes=d=>{preVista.m+=d;if(preVista.m<0){preVista.m=11;preVista.y--;}if(preVista.m>11){preVista.m=0;preVista.y++;}abrirReservas();};
+window.preDia=f=>{preVista.sel=(preVista.sel===f?null:f);abrirReservas();};
+window.guardarAjusteDia=()=>{
+  const pid=preVista.prop,f=preVista.sel; if(!pid||!f)return;
+  const precio=+($('#a-precio').value||0), cerrada=$('#a-cerrada').checked;
+  const aj={}; if(cerrada)aj.cerrada=true; if(precio>0)aj.precio=precio;
+  if(!ajustes[pid])ajustes[pid]={};
+  if(Object.keys(aj).length)ajustes[pid][f]=aj; else delete ajustes[pid][f];
+  guardarAjustes(); abrirReservas();
+};
+window.quitarAjusteDia=()=>{
+  const pid=preVista.prop,f=preVista.sel; if(!pid||!f)return;
+  if(ajustes[pid])delete ajustes[pid][f];
+  guardarAjustes(); abrirReservas();
 };
 
 render();
