@@ -67,6 +67,26 @@ h2.sec{font-size:18px;margin:4px 0 10px}
 .mia{display:flex;gap:10px;background:#fff;border:1px solid var(--borde);border-radius:12px;padding:10px;margin-bottom:8px;align-items:center}
 .mia img{width:64px;height:48px;object-fit:cover;border-radius:8px}
 .mia .del{margin-left:auto;background:#fdecec;color:#b91c1c;border:none;padding:8px 10px;border-radius:8px;cursor:pointer;font-weight:700}
+.cal{width:100%;border-collapse:collapse;margin-top:8px}
+.cal th{font-size:11.5px;color:var(--mut);padding:4px 0}
+.cal td{text-align:center;padding:7px 0;font-size:13.5px;border-radius:8px;position:relative}
+.cal td.ocup{background:#fde8e8;color:#b91c1c;font-weight:800;cursor:pointer}
+.cal td.hoy{outline:2px solid var(--ambar);font-weight:800}
+.cal td.sel{background:var(--verde);color:#fff}
+.cal td .n{position:absolute;top:1px;right:4px;font-size:9.5px;background:#b91c1c;color:#fff;border-radius:99px;padding:0 4px}
+.res{display:flex;gap:10px;background:#fff;border:1px solid var(--borde);border-radius:12px;padding:11px 12px;margin-bottom:8px}
+.res .fch{background:#eef5ee;border-radius:10px;padding:6px 9px;text-align:center;min-width:58px}
+.res .fch b{display:block;font-size:16px;color:var(--verde2)}
+.res .fch span{font-size:11px;color:var(--mut)}
+.estado{font-size:11px;font-weight:800;padding:2.5px 8px;border-radius:99px}
+.estado.confirmada{background:#dcf2dc;color:#166534}
+.estado.pendiente{background:#fef3c7;color:#92400e}
+.estado.cancelada{background:#fde8e8;color:#b91c1c}
+.barra-stat{margin:7px 0}
+.barra-stat .lbl{display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px}
+.barra-stat .tr{background:#eee9dc;border-radius:99px;height:10px}
+.barra-stat .fl{background:var(--verde);border-radius:99px;height:10px}
+.mini{font-size:12.5px;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -97,6 +117,7 @@ h2.sec{font-size:18px;margin:4px 0 10px}
 
 <div class="barra">
   <button class="btn sec" id="btnDueno">Soy dueño: publicar mi propiedad</button>
+  <button class="btn" id="btnReservas">📅 Reservas</button>
   <button class="btn ambar" id="btnAdmin" style="display:none">Admin</button>
 </div>
 
@@ -285,6 +306,129 @@ window.guardarProp=async()=>{
   cerrar(); render(); alert('¡Propiedad publicada en esta demo!');
 };
 window.borrarProp=id=>{mias=mias.filter(p=>p.id!==id);localStorage.setItem(KEY,JSON.stringify(mias));cerrar();render();};
+
+/* ===== Reservas del dueño (demo local) ===== */
+const RKEY='rentas-santiago-reservas-v1';
+let reservas=[]; try{reservas=JSON.parse(localStorage.getItem(RKEY)||'[]');}catch(e){reservas=[];}
+let resVista={y:null,m:null,dia:null};
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const hoyStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+const noches=r=>Math.max(0,Math.round((new Date(r.salida+'T12:00')-new Date(r.entrada+'T12:00'))/86400000));
+const activas=()=>reservas.filter(r=>r.estado!=='cancelada');
+function guardarReservas(){try{localStorage.setItem(RKEY,JSON.stringify(reservas));}catch(e){alert('No se pudieron guardar las reservas en este dispositivo.');}}
+function resDelDia(f){return activas().filter(r=>r.entrada<=f&&f<r.salida);}
+
+const RES_EJEMPLOS=[
+ {id:'ej-r1',propId:'e2',propNombre:'Cabaña Vista Sierra',huesped:'Familia González',tel:'528100000000',entrada:'2026-12-05',salida:'2026-12-07',personas:6,anticipo:1250,estado:'confirmada',notas:'Llegan por la tarde; piden asador listo.'},
+ {id:'ej-r2',propId:'e1',propNombre:'Cabaña El Pino',huesped:'Pareja Martínez',tel:'528100000000',entrada:'2026-12-12',salida:'2026-12-14',personas:2,anticipo:900,estado:'confirmada',notas:''},
+ {id:'ej-r3',propId:'e1',propNombre:'Cabaña El Pino',huesped:'Grupo Treviño',tel:'528100000000',entrada:'2026-12-19',salida:'2026-12-21',personas:6,anticipo:0,estado:'pendiente',notas:'Falta que manden el anticipo.'},
+ {id:'ej-r4',propId:'e2',propNombre:'Cabaña Vista Sierra',huesped:'Familia Cantú',tel:'528100000000',entrada:'2026-12-24',salida:'2026-12-27',personas:8,anticipo:2500,estado:'confirmada',notas:'Reserva de Navidad.'},
+ {id:'ej-r5',propId:'e4',propNombre:'Departamento en el Centro',huesped:'Ing. Roberto Salas',tel:'528100000000',entrada:'2026-12-10',salida:'2027-01-10',personas:1,anticipo:7500,estado:'confirmada',notas:'Renta por mes, viene por trabajo.'},
+ {id:'ej-r6',propId:'e5',propNombre:'Casa en El Cercado',huesped:'Familia Oyervides',tel:'528100000000',entrada:'2026-12-31',salida:'2027-01-02',personas:5,anticipo:2000,estado:'confirmada',notas:'Año Nuevo.'},
+ {id:'ej-r7',propId:'e2',propNombre:'Cabaña Vista Sierra',huesped:'Pareja Villanueva',tel:'528100000000',entrada:'2027-01-16',salida:'2027-01-18',personas:2,anticipo:1250,estado:'confirmada',notas:''},
+ {id:'ej-r8',propId:'e1',propNombre:'Cabaña El Pino',huesped:'Familia Ríos',tel:'528100000000',entrada:'2026-11-14',salida:'2026-11-15',personas:4,anticipo:900,estado:'confirmada',notas:'Ya pasó (ejemplo de anteriores).'}
+];
+window.cargarResEjemplos=()=>{const ids=new Set(reservas.map(r=>r.id));RES_EJEMPLOS.forEach(r=>{if(!ids.has(r.id))reservas.push({...r});});guardarReservas();abrirReservas();};
+window.borrarResEjemplos=()=>{reservas=reservas.filter(r=>!String(r.id).startsWith('ej-'));guardarReservas();abrirReservas();};
+
+function calendarioHtml(){
+  const ahora=new Date();
+  if(resVista.y===null){resVista.y=ahora.getFullYear();resVista.m=ahora.getMonth();}
+  const y=resVista.y,m=resVista.m;
+  const primero=new Date(y,m,1), diasMes=new Date(y,m+1,0).getDate(), arranca=primero.getDay();
+  let celdas='';
+  for(let i=0;i<arranca;i++)celdas+='<td></td>';
+  for(let d=1;d<=diasMes;d++){
+    const f=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+    const del=resDelDia(f), esHoy=f===hoyStr(), sel=resVista.dia===f;
+    celdas+=`<td class="${del.length?'ocup':''} ${esHoy?'hoy':''} ${sel?'sel':''}" ${del.length?`onclick="filtrarDia('${f}')"`:''}>${d}${del.length>1?`<span class="n">${del.length}</span>`:''}</td>`;
+    if((arranca+d)%7===0)celdas+='</tr><tr>';
+  }
+  return `<div style="display:flex;align-items:center;gap:8px;margin-top:4px">
+    <button class="btn sec" style="padding:7px 12px" onclick="moverMes(-1)">←</button>
+    <b style="flex:1;text-align:center;text-transform:capitalize">${MESES[m]} ${y}</b>
+    <button class="btn sec" style="padding:7px 12px" onclick="moverMes(1)">→</button></div>
+   <table class="cal"><tr><th>D</th><th>L</th><th>M</th><th>M</th><th>J</th><th>V</th><th>S</th></tr><tr>${celdas}</tr></table>
+   <p class="mini">Días en rojo = hay reserva. Toca un día para ver solo las reservas de ese día${resVista.dia?` · <a href="#" onclick="filtrarDia(null);return false;">Quitar filtro (${resVista.dia})</a>`:''}.</p>`;
+}
+window.moverMes=d=>{resVista.m+=d;if(resVista.m<0){resVista.m=11;resVista.y--;}if(resVista.m>11){resVista.m=0;resVista.y++;}abrirReservas();};
+window.filtrarDia=f=>{resVista.dia=f;abrirReservas();};
+
+function resCard(r){
+  const e=new Date(r.entrada+'T12:00'), s=new Date(r.salida+'T12:00');
+  const fmt=d=>d.getDate()+' '+MESES[d.getMonth()].slice(0,3);
+  const msg=encodeURIComponent(`Hola ${r.huesped}, te escribo por tu reserva en ${r.propNombre} (Rentas Santiago): entrada ${r.entrada}, salida ${r.salida}.`);
+  return `<div class="res"><div class="fch"><span>Entrada</span><b>${fmt(e)}</b><span>${e.getFullYear()}</span></div>
+   <div style="flex:1"><b>${r.propNombre}</b> <span class="estado ${r.estado}">${r.estado}</span>
+   <div class="mini">👤 ${r.huesped} · 👥 ${r.personas} personas · 🌙 ${noches(r)} noche(s)</div>
+   <div class="mini">Salida: ${fmt(s)} ${s.getFullYear()}${r.anticipo?` · Anticipo: ${money(r.anticipo)}`:''}</div>
+   ${r.notas?`<div class="mini">📝 ${r.notas}</div>`:''}
+   <div style="margin-top:6px;display:flex;gap:6px">
+     <a class="btn" style="padding:7px 11px;font-size:13px;text-decoration:none;background:#22c55e" target="_blank" rel="noopener" href="https://wa.me/${r.tel}?text=${msg}">WhatsApp</a>
+     <button class="btn sec" style="padding:7px 11px;font-size:13px" onclick="borrarReserva('${r.id}')">Borrar</button>
+   </div></div></div>`;
+}
+window.borrarReserva=id=>{if(!confirm('¿Borrar esta reserva?'))return;reservas=reservas.filter(r=>r.id!==id);guardarReservas();abrirReservas();};
+
+function statsHtml(){
+  const act=activas();
+  const ahora=new Date(); let meses=[];
+  for(let i=5;i>=0;i--){const d=new Date(ahora.getFullYear(),ahora.getMonth()-i,1);const clave=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');meses.push({etq:MESES[d.getMonth()].slice(0,3)+' '+d.getFullYear(),n:act.filter(r=>r.entrada.startsWith(clave)).length});}
+  const maxM=Math.max(1,...meses.map(x=>x.n));
+  const porProp={}; act.forEach(r=>{porProp[r.propNombre]=(porProp[r.propNombre]||0)+1;});
+  const props=Object.entries(porProp).sort((a,b)=>b[1]-a[1]); const maxP=Math.max(1,...props.map(x=>x[1]));
+  const barra=(etq,n,max)=>`<div class="barra-stat"><div class="lbl"><span>${etq}</span><b>${n}</b></div><div class="tr"><div class="fl" style="width:${Math.round(n/max*100)}%"></div></div></div>`;
+  return `<h2 class="sec" style="margin-top:20px">📊 Estadísticas</h2>
+   <p class="mini" style="margin-bottom:6px">Reservas activas en total: <b>${act.length}</b> · Noches reservadas: <b>${act.reduce((a,r)=>a+noches(r),0)}</b> · Anticipos cobrados: <b>${money(act.reduce((a,r)=>a+(+r.anticipo||0),0))}</b></p>
+   <b class="mini">Reservas por mes (por fecha de entrada)</b>${meses.map(x=>barra(x.etq,x.n,maxM)).join('')}
+   <b class="mini">Reservas por propiedad</b>${props.length?props.map(x=>barra(x[0],x[1],maxP)).join(''):'<p class="mini">Todavía no hay reservas.</p>'}`;
+}
+
+window.abrirReservas=()=>{
+  const hoy=hoyStr();
+  let lista=activas().concat(reservas.filter(r=>r.estado==='cancelada'));
+  if(resVista.dia)lista=lista.filter(r=>r.entrada<=resVista.dia&&resVista.dia<r.salida);
+  const futuras=lista.filter(r=>r.salida>hoy).sort((a,b)=>a.entrada<b.entrada?-1:1);
+  const pasadas=lista.filter(r=>r.salida<=hoy).sort((a,b)=>a.entrada<b.entrada?1:-1).slice(0,10);
+  const propsOpts=todas().map(p=>`<option value="${p.id}">${p.nombre}</option>`).join('');
+  $('#sheet').innerHTML=`<button class="x" onclick="cerrar()">✕</button><div class="b">
+   <h2 class="sec">📅 Reservas</h2>
+   <p class="mut">El calendario y las reservas de tus propiedades. En esta demo se guardan en este dispositivo; en la versión en la nube cada dueño verá solo las suyas con su cuenta.</p>
+   ${calendarioHtml()}
+   <h2 class="sec" style="margin-top:18px">${resVista.dia?'Reservas del '+resVista.dia:'Próximas reservas (de hoy en adelante)'}</h2>
+   ${futuras.length?futuras.map(resCard).join(''):'<p class="mut">No hay reservas próximas.</p>'}
+   ${!resVista.dia&&pasadas.length?`<h2 class="sec" style="margin-top:16px">Anteriores</h2>${pasadas.map(resCard).join('')}`:''}
+   ${statsHtml()}
+   <h2 class="sec" style="margin-top:20px">➕ Agregar reserva</h2>
+   <label class="f">Propiedad</label><select class="in" id="r-prop">${propsOpts}</select>
+   <label class="f">Nombre del huésped</label><input class="in" id="r-huesped" placeholder="Ej. Familia Pérez">
+   <label class="f">WhatsApp del huésped (10 dígitos)</label><input class="in" id="r-tel" inputmode="numeric" placeholder="81 0000 0000">
+   <label class="f">Entrada</label><input class="in" id="r-entrada" type="date">
+   <label class="f">Salida</label><input class="in" id="r-salida" type="date">
+   <label class="f">Personas</label><input class="in" id="r-personas" type="number" min="1" value="2">
+   <label class="f">Anticipo cobrado ($)</label><input class="in" id="r-anticipo" type="number" min="0" value="0">
+   <label class="f">Estado</label><select class="in" id="r-estado"><option value="confirmada">Confirmada</option><option value="pendiente">Pendiente</option><option value="cancelada">Cancelada</option></select>
+   <label class="f">Notas</label><input class="in" id="r-notas" placeholder="Opcional">
+   <button class="btn" style="width:100%;margin-top:14px" onclick="guardarReserva()">Guardar reserva</button>
+   <div style="display:flex;gap:8px;margin-top:16px">
+     <button class="btn sec" style="flex:1" onclick="cargarResEjemplos()">🎬 Cargar reservas de ejemplo</button>
+     <button class="btn sec" style="flex:1" onclick="borrarResEjemplos()">🧹 Borrar ejemplos</button>
+   </div>
+  </div>`;
+  $('#modal').classList.add('on');
+};
+$('#btnReservas').onclick=()=>abrirReservas();
+window.guardarReserva=()=>{
+  const sel=$('#r-prop'), prop=todas().find(p=>p.id===sel.value);
+  const huesped=$('#r-huesped').value.trim(), entrada=$('#r-entrada').value, salida=$('#r-salida').value;
+  const tel=($('#r-tel').value||'').replace(/\D/g,'');
+  if(!prop||!huesped||!entrada||!salida){alert('Faltan datos: propiedad, huésped, entrada y salida.');return;}
+  if(salida<=entrada){alert('La salida debe ser después de la entrada.');return;}
+  reservas.push({id:'r'+Date.now(),propId:prop.id,propNombre:prop.nombre,huesped,tel:tel?('52'+tel.slice(-10)):'528100000000',entrada,salida,personas:+$('#r-personas').value||1,anticipo:+$('#r-anticipo').value||0,estado:$('#r-estado').value,notas:$('#r-notas').value.trim()});
+  guardarReservas();
+  resVista.dia=null; const e=new Date(entrada+'T12:00'); resVista.y=e.getFullYear(); resVista.m=e.getMonth();
+  abrirReservas();
+};
 
 render();
 </script>
