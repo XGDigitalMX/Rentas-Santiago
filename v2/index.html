@@ -226,21 +226,31 @@ function pintarNegocio(){
 }
 function render(){
   pintarNegocio();
-  const conteo={}; todas().forEach(x=>{if(x.dueno)conteo[x.dueno]=(conteo[x.dueno]||0)+1;});
   const q=($('#q').value||'').toLowerCase(), fz=$('#fz').value, fp=+($('#fp').value||0), fpers=+($('#fpers').value||0);
   const list=todas().filter(p=>p.sec===sec)
     .filter(p=>!fz||p.zona===fz)
     .filter(p=>!fp||p.precio<=fp)
     .filter(p=>!fpers||(p.personas||0)>=fpers)
-    .filter(p=>!q||(p.nombre+' '+(p.desc||'')+' '+p.zona+' '+(p.dueno||'')).toLowerCase().includes(q));
-  $('#grid').innerHTML=list.map(p=>`
+    .filter(p=>!q||(p.nombre+' '+(p.desc||'')+' '+p.zona+' '+(p.dueno||'')).toLowerCase().includes(q))
+    .sort((a,b)=>{
+      const da=(a.dueno||'').toLowerCase(), db=(b.dueno||'').toLowerCase();
+      if(da!==db)return da<db?-1:1;
+      const na=a.num||99, nb=b.num||99; if(na!==nb)return na-nb;
+      return (a.precio||0)-(b.precio||0);
+    });
+  let html='', ultimoNegocio=null;
+  list.forEach(p=>{
+    const neg=p.dueno||'Otros';
+    if(neg!==ultimoNegocio){ultimoNegocio=neg;html+=`<div style="grid-column:1/-1;font-weight:800;font-size:17px;color:var(--verde);margin-top:8px;border-bottom:2px solid #e7dfc9;padding-bottom:4px">🏢 ${esc(neg)}</div>`;}
+    html+=`
    <article class="card" data-id="${p.id}">
      ${imgSrc(p)?`<img src="${imgSrc(p)}" alt="${esc(p.nombre)}">`:''}
-     <div class="b"><h3>${esc(p.nombre)}</h3><div class="zona">📍 ${esc(p.zona)}, Santiago, N.L.</div>
-     ${p.dueno?`<div class="datos">🏢 ${esc(p.dueno)}${p.num?` · 🔢 Cabaña ${p.num} de ${conteo[p.dueno]}`:''}</div>`:''}
+     <div class="b"><h3>${p.dueno?`<b>${esc(p.dueno)}</b> — `:''}${p.num?p.num+' ':''}${esc(p.nombre)}</h3><div class="zona">📍 ${esc(p.zona)}, Santiago, N.L.</div>
      <div class="precio">${precioTxt(p)}</div><div class="datos">${datosTxt(p)}</div>
      <div class="chips">${(p.amenidades||[]).slice(0,4).map(a=>`<span class="chip">${esc(a)}</span>`).join('')}</div></div>
-   </article>`).join('');
+   </article>`;
+  });
+  $('#grid').innerHTML=html;
   $('#vacio').innerHTML=list.length?'':`<div class="empty">Todavía no hay propiedades publicadas en esta sección. Los dueños ya pueden registrarse y publicar las suyas.</div>`;
   document.querySelectorAll('.card').forEach(c=>c.onclick=()=>detalle(c.dataset.id));
 }
