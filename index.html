@@ -33,6 +33,14 @@ main{max-width:1020px;margin:0 auto;padding:16px}
 .datos{font-size:13px;color:var(--mut)}
 .chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
 .chip{background:#eef5ee;color:var(--verde2);font-size:11.5px;padding:3px 8px;border-radius:99px;font-weight:600}
+.chip.foto{cursor:pointer;border:1.5px solid var(--ambar);background:#fef9ec}
+.lb{position:fixed;inset:0;background:rgba(5,8,6,.92);display:none;z-index:40;flex-direction:column;align-items:center;justify-content:center;padding:14px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:74vh;border-radius:12px;object-fit:contain}
+.lb .cap{color:#fff;font-weight:700;margin-top:12px;font-size:16px;text-align:center}
+.lb .nav{display:flex;gap:10px;margin-top:12px}
+.lb .nav button,.lb .cerrar{background:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:800;cursor:pointer;font-size:15px}
+.lb .cerrar{position:absolute;top:14px;right:14px}
 .empty{background:#fff;border:1px dashed var(--borde);border-radius:14px;padding:28px;text-align:center;color:var(--mut)}
 footer{max-width:1020px;margin:0 auto;padding:6px 16px 90px;color:var(--mut);font-size:12.5px;line-height:1.55}
 .barra{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--borde);padding:10px 16px;display:flex;gap:8px;justify-content:center;z-index:5}
@@ -94,6 +102,13 @@ h2.sec{font-size:18px;margin:4px 0 10px}
 
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 
+<div class="lb" id="lb">
+  <button class="cerrar" onclick="cerrarLb()">✕</button>
+  <img id="lbImg" src="" alt="">
+  <div class="cap" id="lbCap"></div>
+  <div class="nav"><button onclick="moverLb(-1)">← Anterior</button><button onclick="moverLb(1)">Siguiente →</button></div>
+</div>
+
 <script src="fotos.js"></script>
 <script>
 const $=s=>document.querySelector(s);
@@ -112,6 +127,28 @@ const EJEMPLOS=[
  {id:'e8',sec:'local',nombre:'Local 40 m² — Centro',zona:'Centro',precio:6500,m2:40,giro:'Comercio en general (sin alimentos preparados)',foto:'local',tel:'528100000000',deposito:'1 mes de depósito',plazo:'Contrato mínimo 6 meses',amenidades:[],desc:'Local en el centro de Santiago, a media cuadra de la plaza. Alto paso peatonal.'},
  {id:'e9',sec:'local',nombre:'Local-bodega 120 m² — Los Cavazos',zona:'Los Cavazos',precio:15000,m2:120,giro:'Mueblería, bodega o taller',foto:'local',tel:'528100000000',deposito:'2 meses de depósito',plazo:'Contrato mínimo 12 meses',amenidades:['Estacionamiento'],desc:'Espacio amplio con área de exhibición al frente y bodega atrás. Ideal para mueblería de la zona.'}
 ];
+
+/* Galería por propiedad: cada foto puede ligarse a una o más amenidades.
+   Al tocar una amenidad con foto (en la ficha) se abren sus imágenes. */
+const GALERIAS={
+ e1:[{f:'bosque',tags:[]},{f:'asador',tags:['Asador','Terraza','Chimenea']}],
+ e2:[{f:'alberca',tags:['Alberca']},{f:'albercaTarde',tags:['Alberca']},{f:'jacuzzi',tags:['Jacuzzi','Vista a la sierra']},{f:'asador',tags:['Asador']}],
+ e3:[{f:'bosque',tags:[]},{f:'asador',tags:['Asador','Terraza']}],
+ e4:[{f:'depa',tags:[]},{f:'cocina',tags:['Cocina equipada']}],
+ e5:[{f:'depa',tags:[]},{f:'cocina',tags:['Cocina equipada']}],
+ e6:[{f:'depa',tags:[]},{f:'cocina',tags:['Cocina equipada']}],
+ e7:[{f:'local',tags:[]}],
+ e8:[{f:'local',tags:[]}],
+ e9:[{f:'local',tags:[]}]
+};
+function galeriaDe(p){
+  if(p.galeria&&p.galeria.length)return p.galeria;
+  if(GALERIAS[p.id])return GALERIAS[p.id];
+  return [{f:p.foto,tags:[]}];
+}
+function fotosDeAmenidad(p,am){
+  return galeriaDe(p).filter(g=>(g.tags||[]).includes(am));
+}
 
 const KEY='rentas-santiago-v1';
 let mias=[]; try{mias=JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){mias=[];}
@@ -155,18 +192,42 @@ function detalle(id){
     <tr><td>Giro permitido</td><td>${p.giro}</td></tr><tr><td>Depósito</td><td>${p.deposito}</td></tr><tr><td>Plazo</td><td>${p.plazo}</td></tr>`;
   }
   const msg=encodeURIComponent(`Hola, vi tu propiedad "${p.nombre}" en Rentas Santiago (${p.zona}) y me interesa. ¿Sigue disponible?`);
+  const chipsHtml=(p.amenidades||[]).map(a=>{
+    const conFoto=fotosDeAmenidad(p,a).length>0;
+    return conFoto?`<span class="chip foto" onclick="abrirGaleria('${p.id}','${a}')">📷 ${a}</span>`:`<span class="chip">${a}</span>`;
+  }).join('');
   $('#sheet').innerHTML=`<button class="x" onclick="cerrar()">✕</button>
-   <img class="big" src="${FOTOS[p.foto]||FOTOS.bosque}" alt="">
+   <img class="big" src="${FOTOS[p.foto]||FOTOS.bosque}" alt="" style="cursor:pointer" onclick="abrirGaleria('${p.id}')" title="Toca para ver todas las fotos">
    <div class="b"><h2>${p.nombre}</h2><div class="zona">📍 ${p.zona}, Santiago, Nuevo León</div>
    <div class="precio" style="font-size:22px">${precioTxt(p)}</div>
    <p style="line-height:1.55">${p.desc}</p>
    <table class="det">${filas}</table>
-   <div class="chips">${(p.amenidades||[]).map(a=>`<span class="chip">${a}</span>`).join('')}</div>
+   <div class="mut" style="margin-top:6px">Toca una amenidad con 📷 para ver sus fotos; toca la foto principal para ver la galería completa.</div>
+   <div class="chips">${chipsHtml}</div>
    <a class="wa" target="_blank" rel="noopener" href="https://wa.me/${p.tel}?text=${msg}">💬 Preguntar por WhatsApp</a>
    <div class="nota">El trato es directo con el dueño. Rentas Santiago solo pone el contacto; confirma precio y disponibilidad antes de apartar.</div></div>`;
   $('#modal').classList.add('on');
 }
 function cerrar(){$('#modal').classList.remove('on');}
+
+/* ===== Galería de fotos (lightbox) ===== */
+let lbFotos=[],lbIdx=0,lbTitulo='';
+window.abrirGaleria=(id,amenidad)=>{
+  const p=todas().find(x=>x.id===id); if(!p)return;
+  const gal=amenidad?fotosDeAmenidad(p,amenidad):galeriaDe(p);
+  if(!gal.length)return;
+  lbFotos=gal; lbIdx=0;
+  lbTitulo=amenidad?`${p.nombre} — ${amenidad}`:p.nombre;
+  pintarLb(); $('#lb').classList.add('on');
+};
+function pintarLb(){
+  const g=lbFotos[lbIdx];
+  $('#lbImg').src=FOTOS[g.f]||FOTOS.bosque;
+  $('#lbCap').textContent=lbTitulo+(lbFotos.length>1?` · ${lbIdx+1} de ${lbFotos.length}`:'');
+}
+window.moverLb=d=>{lbIdx=(lbIdx+d+lbFotos.length)%lbFotos.length;pintarLb();};
+window.cerrarLb=()=>{$('#lb').classList.remove('on');};
+$('#lb').addEventListener('click',e=>{if(e.target.id==='lb')cerrarLb();});
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')cerrar();});
 
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{sec=b.dataset.sec;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));$('#fpers').style.display=sec==='local'?'none':'';render();});
