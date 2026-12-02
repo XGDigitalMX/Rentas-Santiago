@@ -378,6 +378,14 @@ window.registrarse=async()=>{
   }catch(e){alert('No se pudo crear la cuenta: '+(e.code==='auth/email-already-in-use'?'ese correo ya está registrado, mejor entra con «Entrar».':'revisa tus datos e inténtalo de nuevo.'));}
 };
 function hojaCuenta(){
+  if(!miNegocio){
+    hojaHtml(`<h2 class="sec">Completa tu registro</h2>
+     <p class="mut">Tu cuenta ya existe (es la misma de Mi Tienda Digital). Solo falta ponerle nombre a tu negocio en Rentas Santiago.</p>
+     <label class="f">Nombre de tu negocio</label><input class="in" id="a-negocio2" placeholder="Ej. Cabañas Rivera">
+     <button class="btn" style="width:100%;margin-top:14px" onclick="crearNegocio()">Crear mi negocio</button>
+     <button class="btn sec" style="width:100%;margin-top:8px" onclick="salir()">Cerrar sesión</button>`);
+    return;
+  }
   const mias=PROPS.filter(p=>p.ownerUid===user.uid);
   hojaHtml(`<h2 class="sec">Mi cuenta</h2>
    <p class="mut"><b>${esc(miNegocio?miNegocio.nombre:'')}</b> · ${esc(user.email)}${miNegocio&&miNegocio.paidUntil?` · Pagado hasta: ${esc(miNegocio.paidUntil)}`:''}</p>
@@ -391,6 +399,16 @@ function hojaCuenta(){
      <button class="del" onclick="borrarProp('${p.id}')">Borrar</button></div>`).join(''):'<p class="mut">Todavía no publicas ninguna.</p>'}
    <button class="btn sec" style="width:100%;margin-top:18px" onclick="salir()">Cerrar sesión</button>`);
 }
+window.crearNegocio=async()=>{
+  const negocio=$('#a-negocio2').value.trim();
+  if(!negocio){alert('Escribe el nombre de tu negocio.');return;}
+  const batch=db.batch();
+  batch.set(db.collection('rentas_duenos').doc(user.uid),{email:user.email,nombre:negocio,creado:Date.now()},{merge:true});
+  batch.set(db.collection('rentas_negocios').doc(user.uid),{nombre:negocio,planStatus:'activa',paidUntil:null});
+  await batch.commit();
+  alert('¡Negocio creado! Ya puedes publicar tus propiedades.');
+  setTimeout(hojaCuenta,600);
+};
 window.salir=async()=>{await auth.signOut();cerrar();};
 window.borrarProp=async id=>{
   if(!confirm('¿Borrar esta propiedad? También se borran sus reservas y precios por fecha.'))return;
