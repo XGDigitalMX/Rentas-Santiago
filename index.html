@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rentas Santiago — Cabañas, casas y locales en Santiago, N.L.</title>
+<meta name="description" content="Rentas en Santiago, Nuevo León: cabañas por noche, casas y departamentos por mes, y locales comerciales en Los Cavazos. Contacto directo con el dueño por WhatsApp.">
+<style>
+:root{--verde:#166534;--verde2:#14532d;--ambar:#d97706;--fondo:#f6f4ee;--card:#fff;--txt:#1c2420;--mut:#68746c;--borde:#e3ded2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--fondo);color:var(--txt)}
+header{background:linear-gradient(135deg,var(--verde2),var(--verde));color:#fff;padding:22px 16px 16px}
+header .wrap{max-width:1020px;margin:0 auto}
+h1{font-size:26px;letter-spacing:.02em}
+h1 span{color:#fbbf24}
+header p{opacity:.92;font-size:14px;margin-top:4px}
+.tabs{display:flex;gap:8px;max-width:1020px;margin:14px auto 0;padding:0 16px;flex-wrap:wrap}
+.tab{flex:1;min-width:100px;padding:12px 8px;border:1px solid var(--borde);background:var(--card);border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;color:var(--txt)}
+.tab.on{background:var(--verde);color:#fff;border-color:var(--verde)}
+.filtros{max-width:1020px;margin:12px auto 0;padding:0 16px;display:flex;gap:8px;flex-wrap:wrap}
+.filtros select,.filtros input{padding:10px;border:1px solid var(--borde);border-radius:10px;background:#fff;font-size:14px}
+.filtros input{flex:1;min-width:140px}
+main{max-width:1020px;margin:0 auto;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--borde);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .08s}
+.card:hover{transform:translateY(-2px)}
+.card img{width:100%;height:180px;object-fit:cover;display:block}
+.card .b{padding:12px 14px}
+.card h3{font-size:17px;margin-bottom:2px}
+.zona{color:var(--mut);font-size:13px}
+.precio{color:var(--verde);font-weight:800;font-size:18px;margin:6px 0}
+.precio small{color:var(--mut);font-weight:600;font-size:12px}
+.datos{font-size:13px;color:var(--mut)}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.chip{background:#eef5ee;color:var(--verde2);font-size:11.5px;padding:3px 8px;border-radius:99px;font-weight:600}
+.empty{background:#fff;border:1px dashed var(--borde);border-radius:14px;padding:28px;text-align:center;color:var(--mut)}
+footer{max-width:1020px;margin:0 auto;padding:6px 16px 90px;color:var(--mut);font-size:12.5px;line-height:1.55}
+.barra{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--borde);padding:10px 16px;display:flex;gap:8px;justify-content:center;z-index:5}
+.btn{background:var(--verde);color:#fff;border:none;padding:11px 18px;border-radius:11px;font-size:14.5px;font-weight:700;cursor:pointer}
+.btn.sec{background:#fff;color:var(--verde);border:1.5px solid var(--verde)}
+.btn.ambar{background:var(--ambar)}
+.modal{position:fixed;inset:0;background:rgba(10,15,12,.6);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.modal.on{display:flex}
+.sheet{background:#fff;width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0}
+.sheet img.big{width:100%;height:250px;object-fit:cover;display:block}
+.sheet .b{padding:16px 18px 22px}
+.sheet h2{font-size:21px}
+table.det{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+table.det td{padding:6px 4px;border-bottom:1px solid #eee}
+table.det td:first-child{color:var(--mut);width:44%}
+.wa{display:block;text-align:center;background:#22c55e;color:#fff;text-decoration:none;font-weight:800;padding:13px;border-radius:11px;margin-top:14px;font-size:16px}
+.x{float:right;background:#f1efe8;border:none;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer;margin:10px}
+label.f{display:block;font-size:13px;font-weight:700;margin:12px 0 4px;color:var(--verde2)}
+.in{width:100%;padding:10px;border:1px solid var(--borde);border-radius:10px;font-size:14.5px;background:#fff}
+textarea.in{min-height:64px}
+.nota{background:#fef9ec;border:1px solid #f3dfae;border-radius:10px;padding:10px 12px;font-size:13px;margin-top:12px}
+.mut{color:var(--mut);font-size:13px}
+h2.sec{font-size:18px;margin:4px 0 10px}
+.mia{display:flex;gap:10px;background:#fff;border:1px solid var(--borde);border-radius:12px;padding:10px;margin-bottom:8px;align-items:center}
+.mia img{width:64px;height:48px;object-fit:cover;border-radius:8px}
+.mia .del{margin-left:auto;background:#fdecec;color:#b91c1c;border:none;padding:8px 10px;border-radius:8px;cursor:pointer;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>🏡 Rentas <span>Santiago</span></h1>
+  <p>Cabañas por noche · Casas y departamentos por mes · Locales comerciales — Santiago, Nuevo León. Contacto directo con el dueño, sin intermediarios.</p>
+</div></header>
+
+<nav class="tabs">
+  <button class="tab on" data-sec="noche">🌙 Por noche</button>
+  <button class="tab" data-sec="mes">📅 Por mes</button>
+  <button class="tab" data-sec="local">🏪 Locales</button>
+</nav>
+
+<div class="filtros">
+  <input id="q" type="search" placeholder="Buscar por nombre o descripción…">
+  <select id="fz"><option value="">Todas las zonas</option></select>
+  <select id="fp"><option value="">Cualquier precio</option><option value="1500">Hasta $1,500</option><option value="3000">Hasta $3,000</option><option value="8000">Hasta $8,000</option><option value="15000">Hasta $15,000</option></select>
+  <select id="fpers"><option value="">Personas</option><option value="2">2+</option><option value="4">4+</option><option value="6">6+</option><option value="8">8+</option></select>
+</div>
+
+<main><div class="grid" id="grid"></div><div id="vacio"></div></main>
+
+<footer>
+  <b>Rentas Santiago</b> es una plataforma de contacto de <b>XG Digital</b>: el trato, el pago y las condiciones se acuerdan directamente entre el dueño y el interesado. Los precios y la disponibilidad pueden cambiar sin previo aviso; confirma siempre por WhatsApp antes de apartar. Los datos de contacto solo se usan para atender tu solicitud y no se comparten con terceros.<br>
+  <span class="mut">Versión de demostración: las propiedades mostradas son ejemplos para probar la plataforma.</span>
+</footer>
+
+<div class="barra">
+  <button class="btn sec" id="btnDueno">Soy dueño: publicar mi propiedad</button>
+  <button class="btn ambar" id="btnAdmin" style="display:none">Admin</button>
+</div>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+
+<script src="fotos.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const money=n=>'$'+Number(n).toLocaleString('es-MX');
+const ZONAS=['Centro','Los Cavazos','El Cercado','Cola de Caballo','Ciénega de González','Presa La Boca'];
+const AMENIDADES=['Alberca','Asador','Chimenea','WiFi','Estacionamiento','Aire acondicionado','Cocina equipada','Acepta mascotas','Vista a la sierra','Jacuzzi','Terraza','Lavandería'];
+
+const EJEMPLOS=[
+ {id:'e1',sec:'noche',nombre:'Cabaña El Pino',zona:'Cola de Caballo',precio:1800,personas:6,recamaras:3,banos:2,foto:'bosque',tel:'528100000000',checkin:'15:00',checkout:'12:00',anticipo:'50% para apartar',minNoches:1,fiestas:'No se permiten fiestas; hora de silencio 23:00',amenidades:['Chimenea','Asador','WiFi','Estacionamiento','Vista a la sierra','Terraza'],desc:'Cabaña de madera entre pinos, a minutos de la cascada Cola de Caballo. Ideal para familias que buscan descansar en la sierra.'},
+ {id:'e2',sec:'noche',nombre:'Cabaña Vista Sierra',zona:'Ciénega de González',precio:2500,personas:8,recamaras:4,banos:3,foto:'alberca',tel:'528100000000',checkin:'15:00',checkout:'12:00',anticipo:'50% para apartar',minNoches:2,fiestas:'Eventos pequeños con aviso; hora de silencio 23:00',amenidades:['Alberca','Asador','WiFi','Estacionamiento','Vista a la sierra','Jacuzzi','Cocina equipada'],desc:'Cabaña moderna con alberca privada y vista abierta a la sierra. Atardeceres espectaculares y cielo estrellado.'},
+ {id:'e3',sec:'noche',nombre:'Cabaña La Nogalera',zona:'El Cercado',precio:1200,personas:4,recamaras:2,banos:1,foto:'bosque',tel:'528100000000',checkin:'14:00',checkout:'12:00',anticipo:'$500 para apartar',minNoches:1,fiestas:'No se permiten fiestas',amenidades:['Asador','Estacionamiento','Acepta mascotas','Terraza'],desc:'Cabaña sencilla y cómoda bajo los nogales, cerca de la presa La Boca. Perfecta para una escapada de fin de semana.'},
+ {id:'e4',sec:'mes',nombre:'Departamento en el Centro',zona:'Centro',precio:7500,personas:3,recamaras:2,banos:1,foto:'depa',tel:'528100000000',deposito:'1 mes de depósito',plazo:'Contrato mínimo 6 meses',amenidades:['Cocina equipada','Lavandería','Estacionamiento'],desc:'Departamento amueblado a dos cuadras de la plaza principal. Incluye agua e internet.'},
+ {id:'e5',sec:'mes',nombre:'Casa en El Cercado',zona:'El Cercado',precio:12000,personas:5,recamaras:3,banos:2,foto:'depa',tel:'528100000000',deposito:'1 mes de depósito',plazo:'Contrato mínimo 12 meses',amenidades:['Cocina equipada','Estacionamiento','Terraza','Acepta mascotas'],desc:'Casa amplia con patio, en zona tranquila de El Cercado. Ideal para familia.'},
+ {id:'e6',sec:'mes',nombre:'Departamento Los Cavazos',zona:'Los Cavazos',precio:6800,personas:2,recamaras:1,banos:1,foto:'depa',tel:'528100000000',deposito:'1 mes de depósito',plazo:'Contrato mínimo 6 meses',amenidades:['Aire acondicionado','Cocina equipada'],desc:'Departamento compacto sobre la zona comercial de Los Cavazos, ideal para quien trabaja en la zona.'},
+ {id:'e7',sec:'local',nombre:'Local comercial 60 m² — Los Cavazos',zona:'Los Cavazos',precio:9000,m2:60,giro:'Artesanías, muebles y afines',foto:'local',tel:'528100000000',deposito:'1 mes de depósito',plazo:'Contrato mínimo 12 meses',amenidades:['Estacionamiento'],desc:'Local a pie de carretera en la zona de mayor flujo de Los Cavazos, frente a paso de visitantes todo el fin de semana.'},
+ {id:'e8',sec:'local',nombre:'Local 40 m² — Centro',zona:'Centro',precio:6500,m2:40,giro:'Comercio en general (sin alimentos preparados)',foto:'local',tel:'528100000000',deposito:'1 mes de depósito',plazo:'Contrato mínimo 6 meses',amenidades:[],desc:'Local en el centro de Santiago, a media cuadra de la plaza. Alto paso peatonal.'},
+ {id:'e9',sec:'local',nombre:'Local-bodega 120 m² — Los Cavazos',zona:'Los Cavazos',precio:15000,m2:120,giro:'Mueblería, bodega o taller',foto:'local',tel:'528100000000',deposito:'2 meses de depósito',plazo:'Contrato mínimo 12 meses',amenidades:['Estacionamiento'],desc:'Espacio amplio con área de exhibición al frente y bodega atrás. Ideal para mueblería de la zona.'}
+];
+
+const KEY='rentas-santiago-v1';
+let mias=[]; try{mias=JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){mias=[];}
+let sec='noche';
+
+const todas=()=>[...mias,...EJEMPLOS];
+function precioTxt(p){return p.sec==='noche'?money(p.precio)+' <small>/ noche</small>':money(p.precio)+' <small>/ mes</small>';}
+function datosTxt(p){
+  if(p.sec==='local')return `📐 ${p.m2} m² · 🏷️ ${p.giro}`;
+  return `👥 ${p.personas} personas · 🛏️ ${p.recamaras} rec. · 🚿 ${p.banos} baños`;
+}
+function render(){
+  const q=($('#q').value||'').toLowerCase(), fz=$('#fz').value, fp=+($('#fp').value||0), fpers=+($('#fpers').value||0);
+  const list=todas().filter(p=>p.sec===sec)
+    .filter(p=>!fz||p.zona===fz)
+    .filter(p=>!fp||p.precio<=fp)
+    .filter(p=>!fpers||(p.personas||0)>=fpers)
+    .filter(p=>!q||(p.nombre+' '+p.desc+' '+p.zona).toLowerCase().includes(q));
+  $('#grid').innerHTML=list.map(p=>`
+   <article class="card" data-id="${p.id}">
+     <img src="${FOTOS[p.foto]||FOTOS.bosque}" alt="${p.nombre}">
+     <div class="b"><h3>${p.nombre}</h3><div class="zona">📍 ${p.zona}, Santiago, N.L.</div>
+     <div class="precio">${precioTxt(p)}</div><div class="datos">${datosTxt(p)}</div>
+     <div class="chips">${(p.amenidades||[]).slice(0,4).map(a=>`<span class="chip">${a}</span>`).join('')}</div></div>
+   </article>`).join('');
+  $('#vacio').innerHTML=list.length?'':`<div class="empty">No hay propiedades con esos filtros en esta sección todavía.</div>`;
+  document.querySelectorAll('.card').forEach(c=>c.onclick=()=>detalle(c.dataset.id));
+}
+function detalle(id){
+  const p=todas().find(x=>x.id===id); if(!p)return;
+  let filas='';
+  if(p.sec==='noche'){
+    filas=`<tr><td>Check-in</td><td><b>${p.checkin} hrs</b></td></tr><tr><td>Check-out</td><td><b>${p.checkout} hrs</b></td></tr>
+    <tr><td>Capacidad</td><td>${p.personas} personas · ${p.recamaras} recámaras · ${p.banos} baños</td></tr>
+    <tr><td>Anticipo</td><td>${p.anticipo}</td></tr><tr><td>Mínimo de noches</td><td>${p.minNoches}</td></tr><tr><td>Fiestas y ruido</td><td>${p.fiestas}</td></tr>`;
+  }else if(p.sec==='mes'){
+    filas=`<tr><td>Renta mensual</td><td><b>${money(p.precio)}</b></td></tr><tr><td>Espacio</td><td>${p.recamaras} recámaras · ${p.banos} baños · ${p.personas} personas</td></tr>
+    <tr><td>Depósito</td><td>${p.deposito}</td></tr><tr><td>Plazo</td><td>${p.plazo}</td></tr>`;
+  }else{
+    filas=`<tr><td>Renta mensual</td><td><b>${money(p.precio)}</b></td></tr><tr><td>Superficie</td><td>${p.m2} m²</td></tr>
+    <tr><td>Giro permitido</td><td>${p.giro}</td></tr><tr><td>Depósito</td><td>${p.deposito}</td></tr><tr><td>Plazo</td><td>${p.plazo}</td></tr>`;
+  }
+  const msg=encodeURIComponent(`Hola, vi tu propiedad "${p.nombre}" en Rentas Santiago (${p.zona}) y me interesa. ¿Sigue disponible?`);
+  $('#sheet').innerHTML=`<button class="x" onclick="cerrar()">✕</button>
+   <img class="big" src="${FOTOS[p.foto]||FOTOS.bosque}" alt="">
+   <div class="b"><h2>${p.nombre}</h2><div class="zona">📍 ${p.zona}, Santiago, Nuevo León</div>
+   <div class="precio" style="font-size:22px">${precioTxt(p)}</div>
+   <p style="line-height:1.55">${p.desc}</p>
+   <table class="det">${filas}</table>
+   <div class="chips">${(p.amenidades||[]).map(a=>`<span class="chip">${a}</span>`).join('')}</div>
+   <a class="wa" target="_blank" rel="noopener" href="https://wa.me/${p.tel}?text=${msg}">💬 Preguntar por WhatsApp</a>
+   <div class="nota">El trato es directo con el dueño. Rentas Santiago solo pone el contacto; confirma precio y disponibilidad antes de apartar.</div></div>`;
+  $('#modal').classList.add('on');
+}
+function cerrar(){$('#modal').classList.remove('on');}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')cerrar();});
+
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{sec=b.dataset.sec;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));$('#fpers').style.display=sec==='local'?'none':'';render();});
+['q','fz','fp','fpers'].forEach(id=>{$('#'+id).addEventListener('input',render);$('#'+id).addEventListener('change',render);});
+ZONAS.forEach(z=>{const o=document.createElement('option');o.value=z;o.textContent=z;$('#fz').appendChild(o);});
+
+/* ===== Modo dueño (demo local) ===== */
+$('#btnDueno').onclick=()=>{
+  $('#sheet').innerHTML=`<button class="x" onclick="cerrar()">✕</button><div class="b">
+   <h2 class="sec">Publicar mi propiedad</h2>
+   <p class="mut">En esta demo tu propiedad se guarda en este dispositivo. En la versión en la nube cada dueño tendrá su cuenta y su publicación se verá en todos los celulares.</p>
+   <label class="f">Tipo</label><select class="in" id="d-sec"><option value="noche">Renta por noche</option><option value="mes">Renta por mes (vivienda)</option><option value="local">Local comercial</option></select>
+   <label class="f">Nombre de la propiedad</label><input class="in" id="d-nombre" placeholder="Ej. Cabaña Los Pinos">
+   <label class="f">Zona</label><select class="in" id="d-zona">${ZONAS.map(z=>`<option>${z}</option>`).join('')}</select>
+   <label class="f">Precio (por noche o por mes, según el tipo)</label><input class="in" id="d-precio" type="number" min="0" placeholder="1500">
+   <label class="f">Tu WhatsApp (10 dígitos)</label><input class="in" id="d-tel" inputmode="numeric" placeholder="81 0000 0000">
+   <label class="f">Descripción</label><textarea class="in" id="d-desc" placeholder="Describe tu propiedad…"></textarea>
+   <button class="btn" style="width:100%;margin-top:14px" onclick="guardarProp()">Publicar (demo)</button>
+   <h2 class="sec" style="margin-top:22px">Mis propiedades (en este dispositivo)</h2>
+   <div id="mias">${mias.length?mias.map(p=>`<div class="mia"><img src="${FOTOS[p.foto]||FOTOS.bosque}"><div><b>${p.nombre}</b><div class="mut">${p.zona} · ${money(p.precio)}</div></div><button class="del" onclick="borrarProp('${p.id}')">Borrar</button></div>`).join(''):'<p class="mut">Todavía no publicas ninguna.</p>'}</div>
+  </div>`;
+  $('#modal').classList.add('on');
+};
+window.guardarProp=()=>{
+  const nombre=$('#d-nombre').value.trim(), precio=+$('#d-precio').value||0, tel=($('#d-tel').value||'').replace(/\D/g,'');
+  if(!nombre||!precio){alert('Escribe al menos el nombre y el precio.');return;}
+  const s=$('#d-sec').value;
+  mias.unshift({id:'m'+Date.now(),sec:s,nombre,zona:$('#d-zona').value,precio,foto:s==='local'?'local':(s==='mes'?'depa':'bosque'),tel:tel?('52'+tel.slice(-10)):'528100000000',desc:$('#d-desc').value.trim()||'Propiedad publicada por su dueño.',personas:4,recamaras:2,banos:1,m2:50,giro:'Comercio en general',checkin:'15:00',checkout:'12:00',anticipo:'A convenir con el dueño',minNoches:1,fiestas:'Preguntar al dueño',deposito:'A convenir con el dueño',plazo:'A convenir',amenidades:[]});
+  localStorage.setItem(KEY,JSON.stringify(mias));
+  sec=s; document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.sec===s));
+  cerrar(); render(); alert('¡Propiedad publicada en esta demo!');
+};
+window.borrarProp=id=>{mias=mias.filter(p=>p.id!==id);localStorage.setItem(KEY,JSON.stringify(mias));cerrar();render();};
+
+render();
+</script>
+</body>
+</html>
