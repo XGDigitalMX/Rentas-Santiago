@@ -119,12 +119,12 @@ const AMENIDADES=['Alberca','Asador','Chimenea','WiFi','Estacionamiento','Aire a
 const EJEMPLOS=[
  {id:'e1',sec:'noche',nombre:'Cabaña El Pino',zona:'Cola de Caballo',precio:1800,personas:6,recamaras:3,banos:2,foto:'bosque',tel:'528100000000',checkin:'15:00',checkout:'12:00',anticipo:'50% para apartar',minNoches:1,fiestas:'No se permiten fiestas; hora de silencio 23:00',amenidades:['Chimenea','Asador','WiFi','Estacionamiento','Vista a la sierra','Terraza'],desc:'Cabaña de madera entre pinos, a minutos de la cascada Cola de Caballo. Ideal para familias que buscan descansar en la sierra.'},
  {id:'e2',sec:'noche',nombre:'Cabaña Vista Sierra',zona:'Ciénega de González',precio:2500,personas:8,recamaras:4,banos:3,foto:'alberca',tel:'528100000000',checkin:'15:00',checkout:'12:00',anticipo:'50% para apartar',minNoches:2,fiestas:'Eventos pequeños con aviso; hora de silencio 23:00',amenidades:['Alberca','Asador','WiFi','Estacionamiento','Vista a la sierra','Jacuzzi','Cocina equipada'],desc:'Cabaña moderna con alberca privada y vista abierta a la sierra. Atardeceres espectaculares y cielo estrellado.'},
- {id:'e3',sec:'noche',nombre:'Cabaña La Nogalera',zona:'El Cercado',precio:1200,personas:4,recamaras:2,banos:1,foto:'bosque',tel:'528100000000',checkin:'14:00',checkout:'12:00',anticipo:'$500 para apartar',minNoches:1,fiestas:'No se permiten fiestas',amenidades:['Asador','Estacionamiento','Acepta mascotas','Terraza'],desc:'Cabaña sencilla y cómoda bajo los nogales, cerca de la presa La Boca. Perfecta para una escapada de fin de semana.'},
+ {id:'e3',sec:'noche',nombre:'Cabaña La Nogalera',zona:'El Cercado',precio:1200,personas:4,recamaras:2,banos:1,foto:'nogalera',tel:'528100000000',checkin:'14:00',checkout:'12:00',anticipo:'$500 para apartar',minNoches:1,fiestas:'No se permiten fiestas',amenidades:['Asador','Estacionamiento','Acepta mascotas','Terraza'],desc:'Cabaña sencilla y cómoda bajo los nogales, cerca de la presa La Boca. Perfecta para una escapada de fin de semana.'},
  {id:'e4',sec:'mes',nombre:'Departamento en el Centro',zona:'Centro',precio:7500,personas:3,recamaras:2,banos:1,foto:'depa',tel:'528100000000',deposito:'1 mes de depósito',plazo:'Contrato mínimo 6 meses',amenidades:['Cocina equipada','Lavandería','Estacionamiento'],desc:'Departamento amueblado a dos cuadras de la plaza principal. Incluye agua e internet.'},
- {id:'e5',sec:'mes',nombre:'Casa en El Cercado',zona:'El Cercado',precio:12000,personas:5,recamaras:3,banos:2,foto:'depa',tel:'528100000000',deposito:'1 mes de depósito',plazo:'Contrato mínimo 12 meses',amenidades:['Cocina equipada','Estacionamiento','Terraza','Acepta mascotas'],desc:'Casa amplia con patio, en zona tranquila de El Cercado. Ideal para familia.'},
+ {id:'e5',sec:'mes',nombre:'Casa en El Cercado',zona:'El Cercado',precio:12000,personas:5,recamaras:3,banos:2,foto:'casa',tel:'528100000000',deposito:'1 mes de depósito',plazo:'Contrato mínimo 12 meses',amenidades:['Cocina equipada','Estacionamiento','Terraza','Acepta mascotas'],desc:'Casa amplia con patio, en zona tranquila de El Cercado. Ideal para familia.'},
  {id:'e6',sec:'mes',nombre:'Departamento Los Cavazos',zona:'Los Cavazos',precio:6800,personas:2,recamaras:1,banos:1,foto:'depa',tel:'528100000000',deposito:'1 mes de depósito',plazo:'Contrato mínimo 6 meses',amenidades:['Aire acondicionado','Cocina equipada'],desc:'Departamento compacto sobre la zona comercial de Los Cavazos, ideal para quien trabaja en la zona.'},
  {id:'e7',sec:'local',nombre:'Local comercial 60 m² — Los Cavazos',zona:'Los Cavazos',precio:9000,m2:60,giro:'Artesanías, muebles y afines',foto:'local',tel:'528100000000',deposito:'1 mes de depósito',plazo:'Contrato mínimo 12 meses',amenidades:['Estacionamiento'],desc:'Local a pie de carretera en la zona de mayor flujo de Los Cavazos, frente a paso de visitantes todo el fin de semana.'},
- {id:'e8',sec:'local',nombre:'Local 40 m² — Centro',zona:'Centro',precio:6500,m2:40,giro:'Comercio en general (sin alimentos preparados)',foto:'local',tel:'528100000000',deposito:'1 mes de depósito',plazo:'Contrato mínimo 6 meses',amenidades:[],desc:'Local en el centro de Santiago, a media cuadra de la plaza. Alto paso peatonal.'},
+ {id:'e8',sec:'local',nombre:'Local 40 m² — Centro',zona:'Centro',precio:6500,m2:40,giro:'Comercio en general (sin alimentos preparados)',foto:'centro',tel:'528100000000',deposito:'1 mes de depósito',plazo:'Contrato mínimo 6 meses',amenidades:[],desc:'Local en el centro de Santiago, a media cuadra de la plaza. Alto paso peatonal.'},
  {id:'e9',sec:'local',nombre:'Local-bodega 120 m² — Los Cavazos',zona:'Los Cavazos',precio:15000,m2:120,giro:'Mueblería, bodega o taller',foto:'local',tel:'528100000000',deposito:'2 meses de depósito',plazo:'Contrato mínimo 12 meses',amenidades:['Estacionamiento'],desc:'Espacio amplio con área de exhibición al frente y bodega atrás. Ideal para mueblería de la zona.'}
 ];
 
@@ -133,13 +133,13 @@ const EJEMPLOS=[
 const GALERIAS={
  e1:[{f:'bosque',tags:[]},{f:'asador',tags:['Asador','Terraza','Chimenea']}],
  e2:[{f:'alberca',tags:['Alberca']},{f:'albercaTarde',tags:['Alberca']},{f:'jacuzzi',tags:['Jacuzzi','Vista a la sierra']},{f:'asador',tags:['Asador']}],
- e3:[{f:'bosque',tags:[]},{f:'asador',tags:['Asador','Terraza']}],
+ e3:[{f:'nogalera',tags:[]},{f:'asador',tags:['Asador','Terraza']}],
  e4:[{f:'depa',tags:[]},{f:'cocina',tags:['Cocina equipada']}],
- e5:[{f:'depa',tags:[]},{f:'cocina',tags:['Cocina equipada']}],
+ e5:[{f:'casa',tags:[]},{f:'depa',tags:[]},{f:'cocina',tags:['Cocina equipada']}],
  e6:[{f:'depa',tags:[]},{f:'cocina',tags:['Cocina equipada']}],
- e7:[{f:'local',tags:[]}],
- e8:[{f:'local',tags:[]}],
- e9:[{f:'local',tags:[]}]
+ e7:[{f:'local',tags:[]},{f:'localInt',tags:[]}],
+ e8:[{f:'centro',tags:[]},{f:'localInt',tags:[]}],
+ e9:[{f:'local',tags:[]},{f:'localInt',tags:[]}]
 };
 function galeriaDe(p){
   if(p.galeria&&p.galeria.length)return p.galeria;
@@ -149,6 +149,8 @@ function galeriaDe(p){
 function fotosDeAmenidad(p,am){
   return galeriaDe(p).filter(g=>(g.tags||[]).includes(am));
 }
+function imgSrc(p){return p.fotoData||FOTOS[p.foto]||FOTOS.bosque;}
+function srcDe(g){return g.data||FOTOS[g.f]||FOTOS.bosque;}
 
 const KEY='rentas-santiago-v1';
 let mias=[]; try{mias=JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){mias=[];}
@@ -169,7 +171,7 @@ function render(){
     .filter(p=>!q||(p.nombre+' '+p.desc+' '+p.zona).toLowerCase().includes(q));
   $('#grid').innerHTML=list.map(p=>`
    <article class="card" data-id="${p.id}">
-     <img src="${FOTOS[p.foto]||FOTOS.bosque}" alt="${p.nombre}">
+     <img src="${imgSrc(p)}" alt="${p.nombre}">
      <div class="b"><h3>${p.nombre}</h3><div class="zona">📍 ${p.zona}, Santiago, N.L.</div>
      <div class="precio">${precioTxt(p)}</div><div class="datos">${datosTxt(p)}</div>
      <div class="chips">${(p.amenidades||[]).slice(0,4).map(a=>`<span class="chip">${a}</span>`).join('')}</div></div>
@@ -197,7 +199,7 @@ function detalle(id){
     return conFoto?`<span class="chip foto" onclick="abrirGaleria('${p.id}','${a}')">📷 ${a}</span>`:`<span class="chip">${a}</span>`;
   }).join('');
   $('#sheet').innerHTML=`<button class="x" onclick="cerrar()">✕</button>
-   <img class="big" src="${FOTOS[p.foto]||FOTOS.bosque}" alt="" style="cursor:pointer" onclick="abrirGaleria('${p.id}')" title="Toca para ver todas las fotos">
+   <img class="big" src="${imgSrc(p)}" alt="" style="cursor:pointer" onclick="abrirGaleria('${p.id}')" title="Toca para ver todas las fotos">
    <div class="b"><h2>${p.nombre}</h2><div class="zona">📍 ${p.zona}, Santiago, Nuevo León</div>
    <div class="precio" style="font-size:22px">${precioTxt(p)}</div>
    <p style="line-height:1.55">${p.desc}</p>
@@ -222,7 +224,7 @@ window.abrirGaleria=(id,amenidad)=>{
 };
 function pintarLb(){
   const g=lbFotos[lbIdx];
-  $('#lbImg').src=FOTOS[g.f]||FOTOS.bosque;
+  $('#lbImg').src=srcDe(g);
   $('#lbCap').textContent=lbTitulo+(lbFotos.length>1?` · ${lbIdx+1} de ${lbFotos.length}`:'');
 }
 window.moverLb=d=>{lbIdx=(lbIdx+d+lbFotos.length)%lbFotos.length;pintarLb();};
@@ -245,18 +247,40 @@ $('#btnDueno').onclick=()=>{
    <label class="f">Precio (por noche o por mes, según el tipo)</label><input class="in" id="d-precio" type="number" min="0" placeholder="1500">
    <label class="f">Tu WhatsApp (10 dígitos)</label><input class="in" id="d-tel" inputmode="numeric" placeholder="81 0000 0000">
    <label class="f">Descripción</label><textarea class="in" id="d-desc" placeholder="Describe tu propiedad…"></textarea>
+   <label class="f">Fotos de tu propiedad (máximo 6)</label><input class="in" id="d-fotos" type="file" accept="image/*" multiple>
+   <p class="mut">Elígelas de tu galería: se ajustan solas y la primera será la foto principal de tu anuncio.</p>
    <button class="btn" style="width:100%;margin-top:14px" onclick="guardarProp()">Publicar (demo)</button>
    <h2 class="sec" style="margin-top:22px">Mis propiedades (en este dispositivo)</h2>
-   <div id="mias">${mias.length?mias.map(p=>`<div class="mia"><img src="${FOTOS[p.foto]||FOTOS.bosque}"><div><b>${p.nombre}</b><div class="mut">${p.zona} · ${money(p.precio)}</div></div><button class="del" onclick="borrarProp('${p.id}')">Borrar</button></div>`).join(''):'<p class="mut">Todavía no publicas ninguna.</p>'}</div>
+   <div id="mias">${mias.length?mias.map(p=>`<div class="mia"><img src="${imgSrc(p)}"><div><b>${p.nombre}</b><div class="mut">${p.zona} · ${money(p.precio)}</div></div><button class="del" onclick="borrarProp('${p.id}')">Borrar</button></div>`).join(''):'<p class="mut">Todavía no publicas ninguna.</p>'}</div>
   </div>`;
   $('#modal').classList.add('on');
 };
-window.guardarProp=()=>{
+function comprimirFoto(file){
+  return new Promise(res=>{
+    const img=new Image();
+    img.onload=()=>{
+      const max=900, esc=Math.min(1, max/Math.max(img.width,img.height));
+      const cv=document.createElement('canvas');
+      cv.width=Math.round(img.width*esc); cv.height=Math.round(img.height*esc);
+      cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+      URL.revokeObjectURL(img.src);
+      res(cv.toDataURL('image/jpeg',0.7));
+    };
+    img.onerror=()=>res(null);
+    img.src=URL.createObjectURL(file);
+  });
+}
+window.guardarProp=async()=>{
   const nombre=$('#d-nombre').value.trim(), precio=+$('#d-precio').value||0, tel=($('#d-tel').value||'').replace(/\D/g,'');
   if(!nombre||!precio){alert('Escribe al menos el nombre y el precio.');return;}
   const s=$('#d-sec').value;
-  mias.unshift({id:'m'+Date.now(),sec:s,nombre,zona:$('#d-zona').value,precio,foto:s==='local'?'local':(s==='mes'?'depa':'bosque'),tel:tel?('52'+tel.slice(-10)):'528100000000',desc:$('#d-desc').value.trim()||'Propiedad publicada por su dueño.',personas:4,recamaras:2,banos:1,m2:50,giro:'Comercio en general',checkin:'15:00',checkout:'12:00',anticipo:'A convenir con el dueño',minNoches:1,fiestas:'Preguntar al dueño',deposito:'A convenir con el dueño',plazo:'A convenir',amenidades:[]});
-  localStorage.setItem(KEY,JSON.stringify(mias));
+  const archivos=[...($('#d-fotos').files||[])].slice(0,6);
+  const galeria=[];
+  for(const f of archivos){const d=await comprimirFoto(f); if(d)galeria.push({data:d,tags:[]});}
+  const nueva={id:'m'+Date.now(),sec:s,nombre,zona:$('#d-zona').value,precio,foto:s==='local'?'local':(s==='mes'?'depa':'bosque'),fotoData:galeria.length?galeria[0].data:null,galeria:galeria.length?galeria:null,tel:tel?('52'+tel.slice(-10)):'528100000000',desc:$('#d-desc').value.trim()||'Propiedad publicada por su dueño.',personas:4,recamaras:2,banos:1,m2:50,giro:'Comercio en general',checkin:'15:00',checkout:'12:00',anticipo:'A convenir con el dueño',minNoches:1,fiestas:'Preguntar al dueño',deposito:'A convenir con el dueño',plazo:'A convenir',amenidades:[]};
+  mias.unshift(nueva);
+  try{localStorage.setItem(KEY,JSON.stringify(mias));}
+  catch(e){mias.shift();alert('Las fotos pesan mucho para guardarlas en este dispositivo. Prueba con menos fotos.');return;}
   sec=s; document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.sec===s));
   cerrar(); render(); alert('¡Propiedad publicada en esta demo!');
 };
