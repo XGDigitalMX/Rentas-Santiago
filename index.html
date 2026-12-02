@@ -145,11 +145,12 @@ const ZONAS=['Centro','Los Cavazos','El Cercado','Cola de Caballo','Ciénega de 
 const AMENIDADES=['Alberca','Asador','Chimenea','WiFi','Estacionamiento','Aire acondicionado','Cocina equipada','Acepta mascotas','Vista a la sierra','Jacuzzi','Terraza','Lavandería'];
 
 const EJEMPLOS=[
- {id:'e1',sec:'noche',nombre:'Cabaña El Pino',dueno:'Cabañas Rivera',zona:'Cola de Caballo',precio:1800,personas:6,recamaras:3,banos:2,foto:'bosque',tel:'528100000000',checkin:'15:00',checkout:'12:00',anticipo:'50% para apartar',minNoches:1,fiestas:'No se permiten fiestas; hora de silencio 23:00',amenidades:['Chimenea','Asador','WiFi','Estacionamiento','Vista a la sierra','Terraza'],desc:'Cabaña de madera entre pinos, a minutos de la cascada Cola de Caballo. Ideal para familias que buscan descansar en la sierra.'},
- {id:'e2',sec:'noche',nombre:'Cabaña Vista Sierra',dueno:'Cabañas Rivera',zona:'Ciénega de González',precio:2500,personas:8,recamaras:4,banos:3,foto:'alberca',tel:'528100000000',checkin:'15:00',checkout:'12:00',anticipo:'50% para apartar',minNoches:2,fiestas:'Eventos pequeños con aviso; hora de silencio 23:00',amenidades:['Alberca','Asador','WiFi','Estacionamiento','Vista a la sierra','Jacuzzi','Cocina equipada'],desc:'Cabaña moderna con alberca privada y vista abierta a la sierra. Atardeceres espectaculares y cielo estrellado.'},
+ {id:'e1',sec:'noche',nombre:'Cabaña El Pino',dueno:'Cabañas Rivera',num:3,zona:'Cola de Caballo',precio:1800,personas:6,recamaras:3,banos:2,foto:'bosque',tel:'528100000000',checkin:'15:00',checkout:'12:00',anticipo:'50% para apartar',minNoches:1,fiestas:'No se permiten fiestas; hora de silencio 23:00',amenidades:['Chimenea','Asador','WiFi','Estacionamiento','Vista a la sierra','Terraza'],desc:'Cabaña de madera entre pinos, a minutos de la cascada Cola de Caballo. Ideal para familias que buscan descansar en la sierra.'},
+ {id:'e2',sec:'noche',nombre:'Cabaña Vista Sierra',dueno:'Cabañas Rivera',num:4,zona:'Ciénega de González',precio:2500,personas:8,recamaras:4,banos:3,foto:'alberca',tel:'528100000000',checkin:'15:00',checkout:'12:00',anticipo:'50% para apartar',minNoches:2,fiestas:'Eventos pequeños con aviso; hora de silencio 23:00',amenidades:['Alberca','Asador','WiFi','Estacionamiento','Vista a la sierra','Jacuzzi','Cocina equipada'],desc:'Cabaña moderna con alberca privada y vista abierta a la sierra. Atardeceres espectaculares y cielo estrellado.'},
  {id:'e3',sec:'noche',nombre:'Cabaña La Nogalera',dueno:'Familia Aguirre',zona:'El Cercado',precio:1200,personas:4,recamaras:2,banos:1,foto:'nogalera',tel:'528100000000',checkin:'14:00',checkout:'12:00',anticipo:'$500 para apartar',minNoches:1,fiestas:'No se permiten fiestas',amenidades:['Asador','Estacionamiento','Acepta mascotas','Terraza'],desc:'Cabaña sencilla y cómoda bajo los nogales, cerca de la presa La Boca. Perfecta para una escapada de fin de semana.'},
- {id:'e10',sec:'noche',nombre:'Cabaña El Roble',dueno:'Cabañas Rivera',zona:'Cola de Caballo',precio:3200,personas:12,recamaras:5,banos:4,foto:'grande',tel:'528100000000',checkin:'15:00',checkout:'12:00',anticipo:'50% para apartar',minNoches:2,fiestas:'Eventos familiares con aviso; hora de silencio 23:00',amenidades:['Alberca','Asador','Chimenea','WiFi','Estacionamiento','Vista a la sierra','Cocina equipada'],desc:'La cabaña grande del negocio: dos pisos para grupos y familias numerosas, con terraza amplia y jardín.'},
- {id:'e11',sec:'noche',nombre:'Cabañita El Mirador',dueno:'Cabañas Rivera',zona:'Ciénega de González',precio:900,personas:2,recamaras:1,banos:1,foto:'mirador',tel:'528100000000',checkin:'15:00',checkout:'12:00',anticipo:'$450 para apartar',minNoches:1,fiestas:'No se permiten fiestas',amenidades:['Jacuzzi','Vista a la sierra','Terraza'],desc:'Cabañita para dos en un mirador de la sierra. La favorita de las parejas.'},
+ {id:'e10',sec:'noche',nombre:'Cabaña El Roble',dueno:'Cabañas Rivera',num:5,zona:'Cola de Caballo',precio:3200,personas:12,recamaras:5,banos:4,foto:'grande',tel:'528100000000',checkin:'15:00',checkout:'12:00',anticipo:'50% para apartar',minNoches:2,fiestas:'Eventos familiares con aviso; hora de silencio 23:00',amenidades:['Alberca','Asador','Chimenea','WiFi','Estacionamiento','Vista a la sierra','Cocina equipada'],desc:'La cabaña grande del negocio: dos pisos para grupos y familias numerosas, con terraza amplia y jardín.'},
+ {id:'e11',sec:'noche',nombre:'Cabañita El Mirador',dueno:'Cabañas Rivera',num:1,zona:'Ciénega de González',precio:900,personas:2,recamaras:1,banos:1,foto:'mirador',tel:'528100000000',checkin:'15:00',checkout:'12:00',anticipo:'$450 para apartar',minNoches:1,fiestas:'No se permiten fiestas',amenidades:['Jacuzzi','Vista a la sierra','Terraza'],desc:'Cabañita para dos en un mirador de la sierra. La favorita de las parejas.'},
+ {id:'e12',sec:'noche',nombre:'Cabaña El Encino',dueno:'Cabañas Rivera',num:2,zona:'Cola de Caballo',precio:1400,personas:4,recamaras:2,banos:1,foto:'encino',tel:'528100000000',checkin:'15:00',checkout:'12:00',anticipo:'$700 para apartar',minNoches:1,fiestas:'No se permiten fiestas',amenidades:['Asador','Chimenea','Estacionamiento','Terraza'],desc:'Cabaña mediana entre encinos, el tamaño justo para una familia pequeña.'},
  {id:'e4',sec:'mes',nombre:'Departamento en el Centro',dueno:'Lic. Mendoza',zona:'Centro',precio:7500,personas:3,recamaras:2,banos:1,foto:'depa',tel:'528100000000',deposito:'1 mes de depósito',plazo:'Contrato mínimo 6 meses',amenidades:['Cocina equipada','Lavandería','Estacionamiento'],desc:'Departamento amueblado a dos cuadras de la plaza principal. Incluye agua e internet.'},
  {id:'e5',sec:'mes',nombre:'Casa en El Cercado',dueno:'Lic. Mendoza',zona:'El Cercado',precio:12000,personas:5,recamaras:3,banos:2,foto:'casa',tel:'528100000000',deposito:'1 mes de depósito',plazo:'Contrato mínimo 12 meses',amenidades:['Cocina equipada','Estacionamiento','Terraza','Acepta mascotas'],desc:'Casa amplia con patio, en zona tranquila de El Cercado. Ideal para familia.'},
  {id:'e6',sec:'mes',nombre:'Departamento Los Cavazos',dueno:'Lic. Mendoza',zona:'Los Cavazos',precio:6800,personas:2,recamaras:1,banos:1,foto:'depa',tel:'528100000000',deposito:'1 mes de depósito',plazo:'Contrato mínimo 6 meses',amenidades:['Aire acondicionado','Cocina equipada'],desc:'Departamento compacto sobre la zona comercial de Los Cavazos, ideal para quien trabaja en la zona.'},
@@ -165,6 +166,7 @@ const GALERIAS={
  e2:[{f:'alberca',tags:['Alberca']},{f:'albercaTarde',tags:['Alberca']},{f:'jacuzzi',tags:['Jacuzzi','Vista a la sierra']},{f:'asador',tags:['Asador']}],
  e3:[{f:'nogalera',tags:[]},{f:'asador',tags:['Asador','Terraza']}],
  e10:[{f:'grande',tags:[]},{f:'asador',tags:['Asador','Terraza']}],
+ e12:[{f:'encino',tags:[]},{f:'asador',tags:['Asador','Terraza']}],
  e11:[{f:'mirador',tags:['Vista a la sierra']},{f:'jacuzzi',tags:['Jacuzzi']}],
  e4:[{f:'depa',tags:[]},{f:'cocina',tags:['Cocina equipada']}],
  e5:[{f:'casa',tags:[]},{f:'depa',tags:[]},{f:'cocina',tags:['Cocina equipada']}],
@@ -195,6 +197,7 @@ function datosTxt(p){
   return `👥 ${p.personas} personas · 🛏️ ${p.recamaras} rec. · 🚿 ${p.banos} baños`;
 }
 function render(){
+  const conteo={}; todas().forEach(x=>{if(x.dueno)conteo[x.dueno]=(conteo[x.dueno]||0)+1;});
   const q=($('#q').value||'').toLowerCase(), fz=$('#fz').value, fp=+($('#fp').value||0), fpers=+($('#fpers').value||0);
   const list=todas().filter(p=>p.sec===sec)
     .filter(p=>!fz||p.zona===fz)
@@ -205,7 +208,7 @@ function render(){
    <article class="card" data-id="${p.id}">
      <img src="${imgSrc(p)}" alt="${p.nombre}">
      <div class="b"><h3>${p.nombre}</h3><div class="zona">📍 ${p.zona}, Santiago, N.L.</div>
-     ${p.dueno?`<div class="datos">🏢 ${p.dueno}</div>`:''}
+     ${p.dueno?`<div class="datos">🏢 ${p.dueno}${p.num?` · 🔢 Cabaña ${p.num} de ${conteo[p.dueno]}`:''}</div>`:''}
      <div class="precio">${precioTxt(p)}</div><div class="datos">${datosTxt(p)}</div>
      <div class="chips">${(p.amenidades||[]).slice(0,4).map(a=>`<span class="chip">${a}</span>`).join('')}</div></div>
    </article>`).join('');
@@ -271,7 +274,7 @@ function detalle(id){
     ?`Hola, vi tu propiedad "${p.nombre}" en Rentas Santiago (${p.zona}) y me interesa para el ${fechaBonita(cliVista.sel)}. ¿Sigue disponible?`
     :`Hola, vi tu propiedad "${p.nombre}" en Rentas Santiago (${p.zona}) y me interesa. ¿Sigue disponible?`);
   const calHtml=p.sec==='noche'?calendarioClienteHtml(p):'';
-  const hermanas=p.dueno?todas().filter(x=>x.dueno===p.dueno&&x.id!==p.id):[];
+  const delNegocio=p.dueno?todas().filter(x=>x.dueno===p.dueno).sort((a,b)=>(a.num||99)-(b.num||99)):[];
   const chipsHtml=(p.amenidades||[]).map(a=>{
     const conFoto=fotosDeAmenidad(p,a).length>0;
     return conFoto?`<span class="chip foto" onclick="abrirGaleria('${p.id}','${a}')">📷 ${a}</span>`:`<span class="chip">${a}</span>`;
@@ -279,13 +282,17 @@ function detalle(id){
   $('#sheet').innerHTML=`<button class="x" onclick="cerrar()">✕</button>
    <img class="big" src="${imgSrc(p)}" alt="" style="cursor:pointer" onclick="abrirGaleria('${p.id}')" title="Toca para ver todas las fotos">
    <div class="b"><h2>${p.nombre}</h2><div class="zona">📍 ${p.zona}, Santiago, Nuevo León</div>
+   ${p.num?`<div class="datos" style="font-size:14.5px;margin-top:2px">🔢 Cabaña ${p.num} de ${delNegocio.length} · 🏢 ${p.dueno}</div>`:p.dueno?`<div class="datos" style="font-size:14.5px;margin-top:2px">🏢 ${p.dueno}</div>`:''}
    <div class="precio" style="font-size:22px">${precioTxt(p)}</div>
    <p style="line-height:1.55">${p.desc}</p>
    <table class="det">${filas}</table>
    <div class="mut" style="margin-top:6px">Toca una amenidad con 📷 para ver sus fotos; toca la foto principal para ver la galería completa.</div>
    <div class="chips">${chipsHtml}</div>
    ${calHtml}
-   ${hermanas.length?`<h3 style="margin-top:16px;font-size:15px">🏢 Más de ${p.dueno} (${hermanas.length+1} propiedades)</h3><div class="chips">${hermanas.map(x=>`<span class="chip foto" onclick="detalle('${x.id}')">${x.nombre} · ${money(x.precio)}</span>`).join('')}</div>`:''}
+   ${delNegocio.length>1?`<h3 style="margin-top:16px;font-size:15px">🏢 Las ${delNegocio.length} propiedades de ${p.dueno}, cada una con su tamaño</h3>
+   <div>${delNegocio.map(x=>x.id===p.id
+     ?`<div class="mia" style="border:2px solid var(--ambar)"><img src="${imgSrc(x)}"><div><b>${x.num?'Cabaña '+x.num+' · ':''}${x.nombre}</b><div class="mut">👥 ${x.personas||'—'} personas${x.sec==='noche'?' · '+money(x.precio)+' / noche':x.sec==='mes'?' · '+money(x.precio)+' / mes':' · '+x.m2+' m² · '+money(x.precio)+' / mes'} · ✓ estás viendo esta</div></div></div>`
+     :`<div class="mia" style="cursor:pointer" onclick="detalle('${x.id}')"><img src="${imgSrc(x)}"><div><b>${x.num?'Cabaña '+x.num+' · ':''}${x.nombre}</b><div class="mut">👥 ${x.personas||'—'} personas${x.sec==='noche'?' · '+money(x.precio)+' / noche':x.sec==='mes'?' · '+money(x.precio)+' / mes':' · '+x.m2+' m² · '+money(x.precio)+' / mes'} · Toca para verla</div></div></div>`).join('')}</div>`:''}
    <a class="wa" target="_blank" rel="noopener" href="https://wa.me/${p.tel}?text=${msg}">💬 Preguntar por WhatsApp</a>
    <div class="nota">El trato es directo con el dueño. Rentas Santiago solo pone el contacto; confirma precio y disponibilidad antes de apartar.</div></div>`;
   $('#modal').classList.add('on');
