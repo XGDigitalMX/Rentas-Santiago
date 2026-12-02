@@ -711,7 +711,7 @@ window.guardarReserva=async()=>{
 window.semilla=async()=>{
   if(suspendido()){alert('Tu negocio está suspendido.');return;}
   if(misProps().length&&!confirm('Ya tienes propiedades. ¿Agregar también las de ejemplo? Se duplicarían los nombres.'))return;
-  const F=window.FOTOS||{};
+  const F=(typeof FOTOS!=='undefined'?FOTOS:{});
   const foto=(k,tags)=>F[k]?[{src:F[k],tag:tags&&tags[0]?tags[0]:''}]:[];
   const gal=(arr)=>arr.filter(g=>F[g[0]]).map(g=>({src:F[g[0]],tag:(g[1]||[])[0]||''}));
   const base={ownerUid:user.uid,tel:'528100000000',creado:Date.now()};

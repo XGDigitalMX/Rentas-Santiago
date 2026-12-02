@@ -41,7 +41,7 @@ firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(), db=firebase.firestore();
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const TODAS_FOTOS=Object.assign({},window.FOTOS||{},window.FOTOS_DESCANSO||{});
+const TODAS_FOTOS=Object.assign({},(typeof FOTOS!=='undefined'?FOTOS:{}),(typeof FOTOS_DESCANSO!=='undefined'?FOTOS_DESCANSO:{}));
 let filas=[], miNegocio=null;
 
 function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');}
@@ -92,7 +92,7 @@ window.leerArchivo=input=>{
       const crudas=XLSX.utils.sheet_to_json(ws,{defval:''});
       filas=crudas.map(convertir).filter(p=>p.nombre);
       $('#previo').innerHTML=filas.length?`<table><tr><th>#</th><th>Nombre</th><th>Tipo</th><th>Precio</th><th>Pers.</th><th>Fotos</th></tr>
-        ${filas.map((p,i)=>`<tr><td>${p.num||i+1}</td><td><b>${esc(p.nombre)}</b><br><span class="mut">${esc(p.dueno)} · ${esc(p.zona)}</span></td><td>${p.sec}</td><td>$${p.precio.toLocaleString('es-MX')}</td><td>${p.personas||'—'}</td><td>${p.fotos.length?p.fotos.length+' ✔':'sin foto'}</td></tr>`).join('')}</table>`
+        ${filas.map((p,i)=>`<tr><td>${p.num||i+1}</td><td><b>${esc(p.nombre)}</b><br><span class="mut">${esc(p.dueno)} · ${esc(p.zona)}</span></td><td>${p.sec}</td><td>$${p.precio.toLocaleString('es-MX')}</td><td>${p.personas||'—'}</td><td>${p.fotos.length?`<span class="ok">${p.fotos.length} ✔</span>`:'<span class="err">sin foto</span>'}</td></tr>`).join('')}</table>`
         :'<p class="err">No se encontraron renglones con nombre. Revisa que la primera fila sean los encabezados.</p>';
       $('#btnImp').disabled=!filas.length;
     }catch(err){$('#previo').innerHTML='<p class="err">No se pudo leer el archivo. Que sea un Excel .xlsx válido.</p>';}
