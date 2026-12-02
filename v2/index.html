@@ -391,6 +391,7 @@ function hojaCuenta(){
    <p class="mut"><b>${esc(miNegocio?miNegocio.nombre:'')}</b> · ${esc(user.email)}${miNegocio&&miNegocio.paidUntil?` · Pagado hasta: ${esc(miNegocio.paidUntil)}`:''}</p>
    ${suspendido()?'<div class="nota">⛔ Tu negocio está suspendido: tus propiedades están ocultas del catálogo. Contacta a XG Digital.</div>':''}
    <button class="btn" style="width:100%;margin-top:12px" onclick="hojaPropForm()">➕ Publicar una propiedad</button>
+   <button class="btn sec" style="width:100%;margin-top:8px" onclick="location.href='importar.html'">⬆ Importar desde Excel (varias de una vez)</button>
    <button class="btn sec" style="width:100%;margin-top:8px" onclick="abrirReservas()">📅 Mis reservas, calendario y estadísticas</button>
    <button class="btn sec" style="width:100%;margin-top:8px" onclick="semilla()">🎬 Cargar negocios de ejemplo en mi cuenta</button>
    <h2 class="sec" style="margin-top:20px">Mis propiedades (${mias.length})</h2>

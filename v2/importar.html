@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Importar propiedades — Rentas Santiago · XG Digital</title>
+<style>
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#f6f4ee;color:#1c2420;margin:0}
+.wrap{max-width:820px;margin:0 auto;padding:18px 16px 60px}
+h1{font-size:22px} h2{font-size:17px;margin-top:24px}
+.card{background:#fff;border:1px solid #e3ded2;border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.mut{color:#68746c;font-size:13px;line-height:1.5}
+.btn{background:#166534;color:#fff;border:none;padding:11px 18px;border-radius:10px;font-weight:700;cursor:pointer;font-size:14.5px;width:100%}
+.btn.sec{background:#fff;color:#166534;border:1.5px solid #166534}
+.btn:disabled{opacity:.45}
+.in{padding:10px;border:1px solid #e3ded2;border-radius:9px;font-size:14.5px;background:#fff;width:100%;box-sizing:border-box}
+label{font-size:13px;font-weight:700;display:block;margin:12px 0 4px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+th,td{border-bottom:1px solid #eee7d9;padding:7px 6px;text-align:left;vertical-align:top}
+code{background:#eef5ee;padding:1px 5px;border-radius:5px;font-size:12px}
+.ok{color:#166534;font-weight:700}.err{color:#b91c1c;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>⬆ Importar propiedades desde Excel</h1>
+<p class="mut">Sube el archivo Excel con tus propiedades (una por renglón) y se publican en tu cuenta de una sola vez. Las fotos se toman de la columna <b>Fotos</b> usando las claves del catálogo de fotos de XG Digital (por ejemplo <code>calma</code>, <code>remanso</code>, <code>serenidad</code>, <code>plenitud</code> o las de la demo). Corre esta importación <b>una sola vez por archivo</b>: si la repites, se duplican.</p>
+<div id="app"><p class="mut">Cargando…</p></div>
+<p class="mut" style="margin-top:18px"><a href="./">← Volver a Rentas Santiago</a></p>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="firebase-config.js"></script>
+<script src="../fotos.js"></script>
+<script src="fotos-descanso.js"></script>
+<script>
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(), db=firebase.firestore();
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TODAS_FOTOS=Object.assign({},window.FOTOS||{},window.FOTOS_DESCANSO||{});
+let filas=[], miNegocio=null;
+
+function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');}
+const CAMPOS={tipo:'sec',nombre:'nombre',negocio:'dueno',numero:'num',zona:'zona',precio:'precio',personas:'personas',recamaras:'recamaras',banos:'banos',m2:'m2',giro:'giro',checkin:'checkin',checkout:'checkout',anticipo:'anticipo',minnoches:'minNoches',fiestas:'fiestas',deposito:'deposito',plazo:'plazo',whatsapp:'tel',amenidades:'amenidades',descripcion:'desc',fotos:'fotos'};
+function convertir(filaCruda){
+  const o={};
+  for(const k in filaCruda){const campo=CAMPOS[norm(k)]; if(campo)o[campo]=filaCruda[k];}
+  const num=v=>{const n=+String(v==null?'':v).replace(/[^0-9.]/g,'');return isNaN(n)?0:n;};
+  const txt=v=>String(v==null?'':v).trim();
+  const telDig=txt(o.tel).replace(/\D/g,'');
+  const fotos=(txt(o.fotos)?txt(o.fotos).split(',').map(s=>s.trim()):[]).filter(k=>TODAS_FOTOS[k]).map(k=>({src:TODAS_FOTOS[k],tag:''}));
+  return {ownerUid:auth.currentUser.uid, dueno:txt(o.dueno)||(miNegocio?miNegocio.nombre:''), sec:['noche','mes','local'].includes(txt(o.sec))?txt(o.sec):'noche',
+    nombre:txt(o.nombre), num:num(o.num)||null, zona:txt(o.zona)||'Centro', precio:num(o.precio),
+    personas:num(o.personas), recamaras:num(o.recamaras), banos:num(o.banos), m2:num(o.m2), giro:txt(o.giro),
+    checkin:txt(o.checkin)||'15:00', checkout:txt(o.checkout)||'12:00', anticipo:txt(o.anticipo), minNoches:num(o.minNoches)||1,
+    fiestas:txt(o.fiestas), deposito:txt(o.deposito), plazo:txt(o.plazo),
+    tel:telDig?('52'+telDig.slice(-10)):'', amenidades:txt(o.amenidades)?txt(o.amenidades).split(',').map(s=>s.trim()).filter(Boolean):[],
+    desc:txt(o.desc), fotos, creado:Date.now()};
+}
+function pintar(){
+  if(!auth.currentUser){
+    $('#app').innerHTML=`<div class="card"><h2 style="margin-top:0">Entra con tu cuenta de dueño</h2>
+     <label>Correo</label><input class="in" id="e" type="email">
+     <label>Contraseña</label><input class="in" id="p" type="password">
+     <button class="btn" style="margin-top:14px" onclick="entrar()">Entrar</button></div>`;
+    return;
+  }
+  $('#app').innerHTML=`<div class="card">
+   <p class="mut" style="margin-top:0">Sesión: <b>${esc(auth.currentUser.email)}</b> · Negocio: <b>${esc(miNegocio?miNegocio.nombre:'(sin nombre)')}</b> · <a href="#" onclick="auth.signOut();return false;">Cerrar sesión</a></p>
+   <label>Archivo Excel (.xlsx)</label>
+   <input class="in" type="file" id="archivo" accept=".xlsx,.xls,.csv" onchange="leerArchivo(this)">
+   <div id="previo"></div>
+   <button class="btn" id="btnImp" style="margin-top:14px" disabled onclick="importar()">Importar propiedades</button>
+   <div id="estado" style="margin-top:12px"></div>
+  </div>`;
+}
+window.entrar=async()=>{
+  try{await auth.signInWithEmailAndPassword($('#e').value.trim(),$('#p').value);}
+  catch(e){alert('No se pudo entrar. Revisa correo y contraseña.');}
+};
+window.leerArchivo=input=>{
+  const f=input.files[0]; if(!f)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try{
+      const wb=XLSX.read(new Uint8Array(e.target.result),{type:'array'});
+      const ws=wb.Sheets[wb.SheetNames[0]];
+      const crudas=XLSX.utils.sheet_to_json(ws,{defval:''});
+      filas=crudas.map(convertir).filter(p=>p.nombre);
+      $('#previo').innerHTML=filas.length?`<table><tr><th>#</th><th>Nombre</th><th>Tipo</th><th>Precio</th><th>Pers.</th><th>Fotos</th></tr>
+        ${filas.map((p,i)=>`<tr><td>${p.num||i+1}</td><td><b>${esc(p.nombre)}</b><br><span class="mut">${esc(p.dueno)} · ${esc(p.zona)}</span></td><td>${p.sec}</td><td>$${p.precio.toLocaleString('es-MX')}</td><td>${p.personas||'—'}</td><td>${p.fotos.length?p.fotos.length+' ✔':'sin foto'}</td></tr>`).join('')}</table>`
+        :'<p class="err">No se encontraron renglones con nombre. Revisa que la primera fila sean los encabezados.</p>';
+      $('#btnImp').disabled=!filas.length;
+    }catch(err){$('#previo').innerHTML='<p class="err">No se pudo leer el archivo. Que sea un Excel .xlsx válido.</p>';}
+  };
+  reader.readAsArrayBuffer(f);
+};
+window.importar=async()=>{
+  $('#btnImp').disabled=true;
+  const est=$('#estado'); let ok=0;
+  for(let i=0;i<filas.length;i++){
+    est.innerHTML=`<p class="mut">Importando ${i+1} de ${filas.length}: ${esc(filas[i].nombre)}…</p>`;
+    try{await db.collection('rentas_props').add(filas[i]); ok++;}
+    catch(e){est.innerHTML=`<p class="err">Se detuvo en «${esc(filas[i].nombre)}». Importadas: ${ok}. Revisa tu conexión o que tu negocio no esté suspendido.</p>`;return;}
+  }
+  est.innerHTML=`<p class="ok">✅ ¡Listo! Se importaron ${ok} propiedades a tu cuenta. Ya se ven en el <a href="./">catálogo</a> y en tu panel de dueño.</p>`;
+};
+auth.onAuthStateChanged(async u=>{
+  miNegocio=null;
+  if(u){try{const d=await db.collection('rentas_negocios').doc(u.uid).get(); miNegocio=d.exists?d.data():null;}catch(e){}}
+  pintar();
+});
+</script>
+</body>
+</html>
